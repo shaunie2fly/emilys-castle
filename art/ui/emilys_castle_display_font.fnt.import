@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cd3ylup1l5p5g"
+path="res://.godot/imported/emilys_castle_display_font.fnt-15be7f2460aec393c25604287e43b044.fontdata"
+
+[deps]
+
+source_file="res://art/ui/emilys_castle_display_font.fnt"
+dest_files=["res://.godot/imported/emilys_castle_display_font.fnt-15be7f2460aec393c25604287e43b044.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

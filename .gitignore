@@ -1,0 +1,13 @@
+.godot/
+raw_art/
+__pycache__/
+*.pyc
+.env
+*.env
+export_presets.cfg
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+.vscode/
+.idea/

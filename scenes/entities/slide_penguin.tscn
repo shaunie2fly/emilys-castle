@@ -1,0 +1,59 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/slide_penguin.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(14, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(12, 16)
+
+[node name="SlidePenguin" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(0, 10.5)
+color = Color(0.08, 0.14, 0.24, 0.28)
+polygon = PackedVector2Array(-7, 0, -4, -1.5, 4, -1.5, 7, 0, 4, 1.5, -4, 1.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.115, 0.115)
+offset = Vector2(0, -21)
+
+[node name="DizzyStars" type="Node2D" parent="."]
+visible = false
+z_index = 3
+position = Vector2(0, -14)
+
+[node name="StarA" type="Polygon2D" parent="DizzyStars"]
+position = Vector2(-8, 0)
+color = Color(0.75, 0.96, 1, 1)
+polygon = PackedVector2Array(0, -3, 2, 0, 0, 3, -2, 0)
+
+[node name="StarB" type="Polygon2D" parent="DizzyStars"]
+position = Vector2(8, 0)
+color = Color(1, 0.9, 0.25, 1)
+polygon = PackedVector2Array(0, -3, 2, 0, 0, 3, -2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(10, 8)
+target_position = Vector2(0, 12)
+collision_mask = 1
+
+[node name="WallCheck" type="RayCast2D" parent="."]
+target_position = Vector2(11, 0)
+collision_mask = 1
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_2")

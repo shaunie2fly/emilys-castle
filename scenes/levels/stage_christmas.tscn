@@ -1,0 +1,676 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/stage_christmas.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/world/bg_winter_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/world/bg_hills.png" id="3_hills"]
+[ext_resource type="Texture2D" path="res://art/world/bg_forest.png" id="4_forest"]
+[ext_resource type="Shader" path="res://art/world/aurora.gdshader" id="5_aurora"]
+[ext_resource type="TileSet" path="res://art/world/winter_tileset.tres" id="6_tiles"]
+[ext_resource type="Script" path="res://scripts/tile_variator.gd" id="7_tvar"]
+[ext_resource type="Shader" path="res://art/world/pixel_water.gdshader" id="8_water"]
+[ext_resource type="Texture2D" path="res://art/world/winter_props.png" id="9_props"]
+[ext_resource type="Texture2D" path="res://art/world/winter_tiles_24.png" id="10_w24"]
+[ext_resource type="PackedScene" path="res://scenes/world/pit_zone.tscn" id="11_pit"]
+[ext_resource type="PackedScene" path="res://scenes/world/signpost.tscn" id="12_sign"]
+[ext_resource type="PackedScene" path="res://scenes/world/gift_trampoline.tscn" id="13_gift"]
+[ext_resource type="PackedScene" path="res://scenes/world/ice_zone.tscn" id="14_ice"]
+[ext_resource type="PackedScene" path="res://scenes/world/moving_platform.tscn" id="15_mplat"]
+[ext_resource type="PackedScene" path="res://scenes/world/stage_exit_gate.tscn" id="16_exit"]
+[ext_resource type="PackedScene" path="res://scenes/items/golden_star.tscn" id="17_star"]
+[ext_resource type="PackedScene" path="res://scenes/items/magic_cube.tscn" id="18_cube"]
+[ext_resource type="PackedScene" path="res://scenes/items/treasure_chest.tscn" id="19_chest"]
+[ext_resource type="PackedScene" path="res://scenes/items/powerup_pickup.tscn" id="20_pup"]
+[ext_resource type="PackedScene" path="res://scenes/items/magic_broom_pickup.tscn" id="21_broom"]
+[ext_resource type="PackedScene" path="res://scenes/entities/frosty_snowman.tscn" id="22_frosty"]
+[ext_resource type="PackedScene" path="res://scenes/entities/gingerbread_guard.tscn" id="23_ginger"]
+[ext_resource type="PackedScene" path="res://scenes/entities/jingle_owl_squadron.tscn" id="24_owls"]
+[ext_resource type="PackedScene" path="res://scenes/entities/emily.tscn" id="25_emily"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="26_hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/falling_icicle.tscn" id="27_icicle"]
+[ext_resource type="PackedScene" path="res://scenes/world/fairy_light_garland.tscn" id="28_garland"]
+[ext_resource type="PackedScene" path="res://scenes/items/hot_cocoa_pickup.tscn" id="29_cocoa"]
+[ext_resource type="PackedScene" path="res://scenes/entities/slide_penguin.tscn" id="30_penguin"]
+[ext_resource type="PackedScene" path="res://scenes/entities/frosty_seal.tscn" id="31_seal"]
+[ext_resource type="PackedScene" path="res://scenes/entities/holiday_grinch_boss.tscn" id="32_grinch"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint_lantern.tscn" id="33_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/world/secret_wall.tscn" id="34_secret"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aurora"]
+shader = ExtResource("5_aurora")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arctic_water"]
+shader = ExtResource("8_water")
+shader_parameter/rect_size = Vector2(76, 44)
+shader_parameter/top_color = Color(0.54, 0.92, 1, 0.85)
+shader_parameter/mid_color = Color(0.24, 0.68, 0.94, 0.92)
+shader_parameter/deep_color = Color(0.12, 0.34, 0.66, 0.96)
+shader_parameter/foam_color = Color(0.95, 0.99, 1, 0.98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(3152, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_belly"]
+size = Vector2(44, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
+size = Vector2(14, 240)
+
+[sub_resource type="Gradient" id="Gradient_snow_far"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(0.88, 0.96, 1, 0.65, 0.88, 0.96, 1, 0.55, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_snow_near"]
+offsets = PackedFloat32Array(0, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 0.92, 0.92, 0.98, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.92, 0.94, 1, 0.55, 0.84, 0.88, 0.98, 0.35, 1, 1, 1, 0)
+
+[node name="StageChristmas" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="SkyBackdrop" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="SkyColor" type="ColorRect" parent="SkyBackdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.1, 0.24, 1)
+
+[node name="AuroraLayer" type="ColorRect" parent="SkyBackdrop"]
+material = SubResource("ShaderMaterial_aurora")
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="SnowLayer" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="SnowFar" type="CPUParticles2D" parent="SnowLayer"]
+position = Vector2(240, -10)
+amount = 38
+lifetime = 7.0
+preprocess = 6.0
+emission_shape = 3
+emission_rect_extents = Vector2(270, 8)
+direction = Vector2(-0.18, 1)
+spread = 10.0
+gravity = Vector2(0, 4)
+initial_velocity_min = 24.0
+initial_velocity_max = 38.0
+scale_amount_min = 1.0
+scale_amount_max = 1.8
+color_ramp = SubResource("Gradient_snow_far")
+
+[node name="SnowNear" type="CPUParticles2D" parent="SnowLayer"]
+position = Vector2(240, -10)
+amount = 28
+lifetime = 5.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(270, 8)
+direction = Vector2(-0.25, 1)
+spread = 14.0
+gravity = Vector2(0, 8)
+initial_velocity_min = 42.0
+initial_velocity_max = 64.0
+scale_amount_min = 1.6
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_snow_near")
+
+[node name="ParallaxSky" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0.08, 0)
+repeat_size = Vector2(806.4, 0)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxSky"]
+position = Vector2(0, -150)
+scale = Vector2(0.9, 1.4)
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="ParallaxHills" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.3, 0.05)
+repeat_size = Vector2(492.8, 0)
+repeat_times = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxHills"]
+modulate = Color(0.84, 0.94, 1.15, 0.95)
+position = Vector2(0, 125)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_hills")
+centered = false
+
+[node name="ParallaxForest" type="Parallax2D" parent="."]
+z_index = -10
+scroll_scale = Vector2(0.55, 0.1)
+repeat_size = Vector2(403.2, 0)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxForest"]
+modulate = Color(0.8, 0.92, 1.12, 0.95)
+position = Vector2(0, 102)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_forest")
+centered = false
+
+[node name="GroundTiles" type="TileMapLayer" parent="."]
+position = Vector2(0, -4)
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAAAAAEAAAAAAAwAAAAAAAEAAAABAAoAAAABAAAAAAABAAsAAAABAAEAAAABAAwAAAABAAEAAAACAAoAAAABAAAAAAACAAsAAAABAAEAAAACAAwAAAABAAEAAAADAAoAAAABAAAAAAADAAsAAAABAAEAAAADAAwAAAABAAEAAAAEAAoAAAABAAAAAAAEAAsAAAABAAEAAAAEAAwAAAABAAEAAAAFAAoAAAABAAAAAAAFAAsAAAABAAEAAAAFAAwAAAABAAEAAAAGAAoAAAABAAAAAAAGAAsAAAABAAEAAAAGAAwAAAABAAEAAAAHAAoAAAABAAAAAAAHAAsAAAABAAEAAAAHAAwAAAABAAEAAAAIAAoAAAABAAAAAAAIAAsAAAABAAEAAAAIAAwAAAABAAEAAAAJAAoAAAABAAAAAAAJAAsAAAABAAEAAAAJAAwAAAABAAEAAAAKAAoAAAABAAAAAAAKAAsAAAABAAEAAAAKAAwAAAABAAEAAAALAAoAAAABAAAAAAALAAsAAAABAAEAAAALAAwAAAABAAEAAAAMAAoAAAABAAAAAAAMAAsAAAABAAEAAAAMAAwAAAABAAEAAAANAAoAAAABAAAAAAANAAsAAAABAAEAAAANAAwAAAABAAEAAAAOAAoAAAABAAAAAAAOAAsAAAABAAEAAAAOAAwAAAABAAEAAAAPAAoAAAABAAAAAAAPAAsAAAABAAEAAAAPAAwAAAABAAEAAAAQAAoAAAABAAAAAAAQAAsAAAABAAEAAAAQAAwAAAABAAEAAAARAAoAAAABAAAAAAARAAsAAAABAAEAAAARAAwAAAABAAEAAAASAAoAAAABAAAAAAASAAsAAAABAAEAAAASAAwAAAABAAEAAAATAAoAAAABAAAAAAATAAsAAAABAAEAAAATAAwAAAABAAEAAAAUAAoAAAABAAAAAAAUAAsAAAABAAEAAAAUAAwAAAABAAEAAAAVAAoAAAABAAAAAAAVAAsAAAABAAEAAAAVAAwAAAABAAEAAAAWAAoAAAABAAAAAAAWAAsAAAABAAEAAAAWAAwAAAABAAEAAAAXAAoAAAABAAAAAAAXAAsAAAABAAEAAAAXAAwAAAABAAEAAAAYAAoAAAABAAAAAAAYAAsAAAABAAEAAAAYAAwAAAABAAEAAAAZAAoAAAABAAAAAAAZAAsAAAABAAEAAAAZAAwAAAABAAEAAAAaAAoAAAABAAAAAAAaAAsAAAABAAEAAAAaAAwAAAABAAEAAAAbAAoAAAABAAAAAAAbAAsAAAABAAEAAAAbAAwAAAABAAEAAAAcAAoAAAABAAAAAAAcAAsAAAABAAEAAAAcAAwAAAABAAEAAAAdAAoAAAABAAAAAAAdAAsAAAABAAEAAAAdAAwAAAABAAEAAAAeAAoAAAABAAAAAAAeAAsAAAABAAEAAAAeAAwAAAABAAEAAAAfAAoAAAABAAAAAAAfAAsAAAABAAEAAAAfAAwAAAABAAEAAAAgAAoAAAABAAAAAAAgAAsAAAABAAEAAAAgAAwAAAABAAEAAAAhAAoAAAABAAAAAAAhAAsAAAABAAEAAAAhAAwAAAABAAEAAAAiAAoAAAABAAAAAAAiAAsAAAABAAEAAAAiAAwAAAABAAEAAAAjAAoAAAABAAAAAAAjAAsAAAABAAEAAAAjAAwAAAABAAEAAAAkAAoAAAABAAAAAAAkAAsAAAABAAEAAAAkAAwAAAABAAEAAAAlAAoAAAABAAAAAAAlAAsAAAABAAEAAAAlAAwAAAABAAEAAAAmAAoAAAABAAAAAAAmAAsAAAABAAEAAAAmAAwAAAABAAEAAAAnAAoAAAABAAAAAAAnAAsAAAABAAEAAAAnAAwAAAABAAEAAAAoAAoAAAABAAAAAAAoAAsAAAABAAEAAAAoAAwAAAABAAEAAAApAAoAAAABAAAAAAApAAsAAAABAAEAAAApAAwAAAABAAEAAAAqAAoAAAABAAAAAAAqAAsAAAABAAEAAAAqAAwAAAABAAEAAAArAAoAAAABAAAAAAArAAsAAAABAAEAAAArAAwAAAABAAEAAAAsAAoAAAABAAAAAAAsAAsAAAABAAEAAAAsAAwAAAABAAEAAAAtAAoAAAABAAAAAAAtAAsAAAABAAEAAAAtAAwAAAABAAEAAAAuAAoAAAABAAAAAAAuAAsAAAABAAEAAAAuAAwAAAABAAEAAAAvAAoAAAABAAAAAAAvAAsAAAABAAEAAAAvAAwAAAABAAEAAAAwAAoAAAABAAAAAAAwAAsAAAABAAEAAAAwAAwAAAABAAEAAAAxAAoAAAABAAAAAAAxAAsAAAABAAEAAAAxAAwAAAABAAEAAAAyAAoAAAABAAAAAAAyAAsAAAABAAEAAAAyAAwAAAABAAEAAAAzAAoAAAACAAAAAAAzAAsAAAACAAEAAAAzAAwAAAACAAEAAAA3AAoAAAAAAAAAAAA3AAsAAAAAAAEAAAA3AAwAAAAAAAEAAAA4AAoAAAABAAAAAAA4AAsAAAABAAEAAAA4AAwAAAABAAEAAAA5AAoAAAABAAAAAAA5AAsAAAABAAEAAAA5AAwAAAABAAEAAAA6AAoAAAABAAAAAAA6AAsAAAABAAEAAAA6AAwAAAABAAEAAAA7AAoAAAABAAAAAAA7AAsAAAABAAEAAAA7AAwAAAABAAEAAAA8AAoAAAABAAAAAAA8AAsAAAABAAEAAAA8AAwAAAABAAEAAAA9AAoAAAABAAAAAAA9AAsAAAABAAEAAAA9AAwAAAABAAEAAAA+AAoAAAABAAAAAAA+AAsAAAABAAEAAAA+AAwAAAABAAEAAAA/AAoAAAABAAAAAAA/AAsAAAABAAEAAAA/AAwAAAABAAEAAABAAAoAAAABAAAAAABAAAsAAAABAAEAAABAAAwAAAABAAEAAABBAAoAAAABAAAAAABBAAsAAAABAAEAAABBAAwAAAABAAEAAABCAAoAAAABAAAAAABCAAsAAAABAAEAAABCAAwAAAABAAEAAABDAAoAAAABAAAAAABDAAsAAAABAAEAAABDAAwAAAABAAEAAABEAAoAAAABAAAAAABEAAsAAAABAAEAAABEAAwAAAABAAEAAABFAAoAAAABAAAAAABFAAsAAAABAAEAAABFAAwAAAABAAEAAABGAAoAAAABAAAAAABGAAsAAAABAAEAAABGAAwAAAABAAEAAABHAAoAAAABAAAAAABHAAsAAAABAAEAAABHAAwAAAABAAEAAABIAAoAAAABAAAAAABIAAsAAAABAAEAAABIAAwAAAABAAEAAABJAAoAAAABAAAAAABJAAsAAAABAAEAAABJAAwAAAABAAEAAABKAAoAAAABAAAAAABKAAsAAAABAAEAAABKAAwAAAABAAEAAABLAAoAAAABAAAAAABLAAsAAAABAAEAAABLAAwAAAABAAEAAABMAAoAAAABAAAAAABMAAsAAAABAAEAAABMAAwAAAABAAEAAABNAAoAAAABAAAAAABNAAsAAAABAAEAAABNAAwAAAABAAEAAABOAAoAAAABAAAAAABOAAsAAAABAAEAAABOAAwAAAABAAEAAABPAAoAAAABAAAAAABPAAsAAAABAAEAAABPAAwAAAABAAEAAABQAAoAAAABAAAAAABQAAsAAAABAAEAAABQAAwAAAABAAEAAABRAAoAAAABAAAAAABRAAsAAAABAAEAAABRAAwAAAABAAEAAABSAAoAAAABAAAAAABSAAsAAAABAAEAAABSAAwAAAABAAEAAABTAAoAAAABAAAAAABTAAsAAAABAAEAAABTAAwAAAABAAEAAABUAAoAAAABAAAAAABUAAsAAAABAAEAAABUAAwAAAABAAEAAABVAAoAAAABAAAAAABVAAsAAAABAAEAAABVAAwAAAABAAEAAABWAAoAAAABAAAAAABWAAsAAAABAAEAAABWAAwAAAABAAEAAABXAAoAAAABAAAAAABXAAsAAAABAAEAAABXAAwAAAABAAEAAABYAAoAAAABAAAAAABYAAsAAAABAAEAAABYAAwAAAABAAEAAABZAAoAAAABAAAAAABZAAsAAAABAAEAAABZAAwAAAABAAEAAABaAAoAAAABAAAAAABaAAsAAAABAAEAAABaAAwAAAABAAEAAABbAAoAAAABAAAAAABbAAsAAAABAAEAAABbAAwAAAABAAEAAABcAAoAAAABAAAAAABcAAsAAAABAAEAAABcAAwAAAABAAEAAABdAAoAAAABAAAAAABdAAsAAAABAAEAAABdAAwAAAABAAEAAABeAAoAAAABAAAAAABeAAsAAAABAAEAAABeAAwAAAABAAEAAABfAAoAAAABAAAAAABfAAsAAAABAAEAAABfAAwAAAABAAEAAABgAAoAAAABAAAAAABgAAsAAAABAAEAAABgAAwAAAABAAEAAABhAAoAAAABAAAAAABhAAsAAAABAAEAAABhAAwAAAABAAEAAABiAAoAAAABAAAAAABiAAsAAAABAAEAAABiAAwAAAABAAEAAABjAAoAAAABAAAAAABjAAsAAAABAAEAAABjAAwAAAABAAEAAABkAAoAAAABAAAAAABkAAsAAAABAAEAAABkAAwAAAABAAEAAABlAAoAAAABAAAAAABlAAsAAAABAAEAAABlAAwAAAABAAEAAABmAAoAAAABAAAAAABmAAsAAAABAAEAAABmAAwAAAABAAEAAABnAAoAAAABAAAAAABnAAsAAAABAAEAAABnAAwAAAABAAEAAABoAAoAAAABAAAAAABoAAsAAAABAAEAAABoAAwAAAABAAEAAABpAAoAAAABAAAAAABpAAsAAAABAAEAAABpAAwAAAABAAEAAABqAAoAAAABAAAAAABqAAsAAAABAAEAAABqAAwAAAABAAEAAABrAAoAAAABAAAAAABrAAsAAAABAAEAAABrAAwAAAABAAEAAABsAAoAAAABAAAAAABsAAsAAAABAAEAAABsAAwAAAABAAEAAABtAAoAAAABAAAAAABtAAsAAAABAAEAAABtAAwAAAABAAEAAABuAAoAAAABAAAAAABuAAsAAAABAAEAAABuAAwAAAABAAEAAABvAAoAAAABAAAAAABvAAsAAAABAAEAAABvAAwAAAABAAEAAABwAAoAAAABAAAAAABwAAsAAAABAAEAAABwAAwAAAABAAEAAABxAAoAAAABAAAAAABxAAsAAAABAAEAAABxAAwAAAABAAEAAAByAAoAAAABAAAAAAByAAsAAAABAAEAAAByAAwAAAABAAEAAABzAAoAAAABAAAAAABzAAsAAAABAAEAAABzAAwAAAABAAEAAAB0AAoAAAABAAAAAAB0AAsAAAABAAEAAAB0AAwAAAABAAEAAAB1AAoAAAABAAAAAAB1AAsAAAABAAEAAAB1AAwAAAABAAEAAAB2AAoAAAABAAAAAAB2AAsAAAABAAEAAAB2AAwAAAABAAEAAAB3AAoAAAABAAAAAAB3AAsAAAABAAEAAAB3AAwAAAABAAEAAAB4AAoAAAABAAAAAAB4AAsAAAABAAEAAAB4AAwAAAABAAEAAAB5AAoAAAABAAAAAAB5AAsAAAABAAEAAAB5AAwAAAABAAEAAAB6AAoAAAABAAAAAAB6AAsAAAABAAEAAAB6AAwAAAABAAEAAAB7AAoAAAABAAAAAAB7AAsAAAABAAEAAAB7AAwAAAABAAEAAAB8AAoAAAABAAAAAAB8AAsAAAABAAEAAAB8AAwAAAABAAEAAAB9AAoAAAABAAAAAAB9AAsAAAABAAEAAAB9AAwAAAABAAEAAAB+AAoAAAABAAAAAAB+AAsAAAABAAEAAAB+AAwAAAABAAEAAAB/AAoAAAABAAAAAAB/AAsAAAABAAEAAAB/AAwAAAABAAEAAACAAAoAAAABAAAAAACAAAsAAAABAAEAAACAAAwAAAABAAEAAACBAAoAAAACAAAAAACBAAsAAAACAAEAAACBAAwAAAACAAEAAAAdAAgAAAAAAAAAAAAdAAkAAAAAAAEAAAAeAAgAAAABAAAAAAAeAAkAAAABAAEAAAAfAAgAAAABAAAAAAAfAAkAAAABAAEAAAAgAAgAAAABAAAAAAAgAAkAAAABAAEAAAAhAAgAAAABAAAAAAAhAAkAAAABAAEAAAAiAAgAAAABAAAAAAAiAAkAAAABAAEAAAAjAAgAAAABAAAAAAAjAAkAAAABAAEAAAAkAAgAAAACAAAAAAAkAAkAAAACAAEAAABMAAgAAAAAAAAAAABMAAkAAAAAAAEAAABNAAgAAAABAAAAAABNAAkAAAABAAEAAABOAAgAAAABAAAAAABOAAkAAAABAAEAAABPAAgAAAABAAAAAABPAAkAAAABAAEAAABQAAgAAAABAAAAAABQAAkAAAABAAEAAABRAAgAAAABAAAAAABRAAkAAAABAAEAAABSAAgAAAABAAAAAABSAAkAAAABAAEAAABTAAgAAAABAAAAAABTAAkAAAABAAEAAABUAAgAAAABAAAAAABUAAkAAAABAAEAAABVAAgAAAABAAAAAABVAAkAAAABAAEAAABWAAgAAAACAAAAAABWAAkAAAACAAEAAAATAAcA//////////8UAAcA//////////8VAAcA//////////8WAAcA//////////8mAAYAAAAAAAAAAAAnAAYAAAABAAAAAAAoAAYAAAABAAAAAAApAAYAAAABAAAAAAAqAAYAAAACAAAAAAAtAAQAAAAAAAAAAAAuAAQAAAABAAAAAAAvAAQAAAABAAAAAAAwAAQAAAABAAAAAAAxAAQAAAACAAAAAABHAAcAAAAAAAAAAABIAAcAAAABAAAAAABJAAcAAAABAAAAAABKAAcAAAACAAAAAABQAAYAAAAAAAAAAABRAAYAAAABAAAAAABSAAYAAAABAAAAAABTAAYAAAABAAAAAABUAAYAAAACAAAAAABhAAgAAAAAAAAAAABiAAgAAAABAAAAAABjAAgAAAABAAAAAABkAAgAAAABAAAAAABlAAgAAAACAAAAAAASAAgAAAAAAAAAAAATAAgAAAABAAAAAAAUAAgAAAABAAAAAAAVAAgAAAABAAAAAAAWAAgAAAABAAAAAAAXAAgAAAACAAAAAAA=")
+tile_set = ExtResource("6_tiles")
+script = ExtResource("7_tvar")
+
+[node name="ArcticPond" type="ColorRect" parent="."]
+z_index = -2
+material = SubResource("ShaderMaterial_arctic_water")
+offset_left = 1246.0
+offset_top = 232.0
+offset_right = 1322.0
+offset_bottom = 276.0
+color = Color(0.36, 0.82, 0.98, 0.9)
+
+[node name="PitZonePond" parent="." instance=ExtResource("11_pit")]
+position = Vector2(1284, 256)
+
+[node name="LevelBounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="LeftWall" type="CollisionShape2D" parent="LevelBounds"]
+position = Vector2(-8, 60)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="LevelBounds"]
+position = Vector2(3128, 60)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="CeilingWall" type="CollisionShape2D" parent="LevelBounds"]
+position = Vector2(1560, -128)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="XmasTree1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(196, 178)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 96)
+
+[node name="Lamppost1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(118, 185)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 80)
+
+[node name="LanternGlow" type="Polygon2D" parent="Lamppost1"]
+z_index = -1
+position = Vector2(0, -22)
+color = Color(1, 0.86, 0.42, 0.22)
+polygon = PackedVector2Array(-14, -5, -10, -12, 0, -15, 10, -12, 14, -5, 14, 5, 10, 12, 0, 15, -10, 12, -14, 5)
+
+[node name="CandyPost1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(382, 194)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="DecoSnowman1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(616, 193)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(224, 0, 48, 64)
+
+[node name="Lamppost2" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(1426, 185)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 80)
+
+[node name="LanternGlow" type="Polygon2D" parent="Lamppost2"]
+z_index = -1
+position = Vector2(0, -22)
+color = Color(1, 0.86, 0.42, 0.22)
+polygon = PackedVector2Array(-14, -5, -10, -12, 0, -15, 10, -12, 14, -5, 14, 5, 10, 12, 0, 15, -10, 12, -14, 5)
+
+[node name="XmasTree2" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(1896, 178)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 96)
+
+[node name="CandyPost2" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(2110, 194)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="Lamppost3" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(2785, 185)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 80)
+
+[node name="LanternGlow" type="Polygon2D" parent="Lamppost3"]
+z_index = -1
+position = Vector2(0, -22)
+color = Color(1, 0.86, 0.42, 0.22)
+polygon = PackedVector2Array(-14, -5, -10, -12, 0, -15, 10, -12, 14, -5, 14, 5, 10, 12, 0, 15, -10, 12, -14, 5)
+
+[node name="GrandXmasTree" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(2870, 160)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(272, 0, 96, 128)
+
+[node name="Cottage1" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(236, 179)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(0, 128, 96, 88)
+
+[node name="ChimneySmoke" type="CPUParticles2D" parent="Cottage1"]
+position = Vector2(21, -34)
+amount = 6
+lifetime = 2.2
+emission_shape = 1
+emission_sphere_radius = 2.0
+direction = Vector2(0.3, -1)
+spread = 20.0
+gravity = Vector2(6, -12)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+scale_amount_min = 2.2
+scale_amount_max = 4.2
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="Cottage2" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(1520, 179)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(0, 128, 96, 88)
+
+[node name="ChimneySmoke" type="CPUParticles2D" parent="Cottage2"]
+position = Vector2(21, -34)
+amount = 6
+lifetime = 2.2
+emission_shape = 1
+emission_sphere_radius = 2.0
+direction = Vector2(0.3, -1)
+spread = 20.0
+gravity = Vector2(6, -12)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+scale_amount_min = 2.2
+scale_amount_max = 4.2
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="Cottage3" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(2388, 135)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(0, 128, 96, 88)
+
+[node name="ChimneySmoke" type="CPUParticles2D" parent="Cottage3"]
+position = Vector2(21, -34)
+amount = 6
+lifetime = 2.2
+emission_shape = 1
+emission_sphere_radius = 2.0
+direction = Vector2(0.3, -1)
+spread = 20.0
+gravity = Vector2(6, -12)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+scale_amount_min = 2.2
+scale_amount_max = 4.2
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="SantasSleigh" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(2906, 191)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(96, 128, 96, 64)
+
+[node name="NorthPoleSign" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(350, 187)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(192, 128, 48, 72)
+
+[node name="Chimney1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(850, 148)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(240, 128, 48, 64)
+
+[node name="PresentPile1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(266, 200)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(344, 128, 40, 40)
+
+[node name="PresentPile2" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(1574, 200)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(344, 128, 40, 40)
+
+[node name="PresentPile3" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(2836, 200)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("9_props")
+region_enabled = true
+region_rect = Rect2(344, 128, 40, 40)
+
+[node name="Garland1" parent="." instance=ExtResource("28_garland")]
+position = Vector2(118, 162)
+end_offset = Vector2(180, -6)
+sag_amount = 18.0
+bulb_count = 9
+
+[node name="Garland2" parent="." instance=ExtResource("28_garland")]
+position = Vector2(1426, 162)
+end_offset = Vector2(170, 0)
+sag_amount = 18.0
+bulb_count = 9
+
+[node name="Garland3" parent="." instance=ExtResource("28_garland")]
+position = Vector2(2110, 172)
+end_offset = Vector2(190, -10)
+sag_amount = 20.0
+bulb_count = 9
+
+[node name="Garland4" parent="." instance=ExtResource("28_garland")]
+position = Vector2(2785, 162)
+end_offset = Vector2(155, -8)
+sag_amount = 16.0
+bulb_count = 8
+
+[node name="SignpostWelcome" parent="." instance=ExtResource("12_sign")]
+z_index = -1
+position = Vector2(144, 204)
+title = "Starlight Snow Village"
+message_lines = Array[String](["Welcome to the Christmas Bonus Stage!", "Bounce on wrapped Gift Boxes, slide on glazed Ice, and shatter all 3 Holiday Magic Cubes!"])
+
+[node name="GiftTrampoline1" parent="." instance=ExtResource("13_gift")]
+position = Vector2(296, 216)
+
+[node name="GiftStar1" parent="." instance=ExtResource("17_star")]
+position = Vector2(268, 92)
+
+[node name="GiftStar2" parent="." instance=ExtResource("17_star")]
+position = Vector2(296, 76)
+
+[node name="GiftStar3" parent="." instance=ExtResource("17_star")]
+position = Vector2(324, 92)
+
+[node name="BellyTunnelOverhang" type="StaticBody2D" parent="."]
+position = Vector2(504, 196)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BellyTunnelOverhang"]
+shape = SubResource("RectangleShape2D_belly")
+
+[node name="Sprite2D" type="Sprite2D" parent="BellyTunnelOverhang"]
+texture_filter = 1
+scale = Vector2(1.85, 0.55)
+texture = ExtResource("10_w24")
+region_enabled = true
+region_rect = Rect2(144, 72, 24, 24)
+
+[node name="TunnelStar1" parent="." instance=ExtResource("17_star")]
+position = Vector2(456, 207)
+
+[node name="TunnelStar2" parent="." instance=ExtResource("17_star")]
+position = Vector2(504, 209)
+
+[node name="TunnelStar3" parent="." instance=ExtResource("17_star")]
+position = Vector2(546, 207)
+
+[node name="PowerupBubbleShield" parent="." instance=ExtResource("20_pup")]
+position = Vector2(582, 194)
+powerup_type = 2
+
+[node name="FrostySnowman1" parent="." instance=ExtResource("22_frosty")]
+position = Vector2(640, 200)
+initial_direction = -1
+
+[node name="GingerbreadGuard1" parent="." instance=ExtResource("23_ginger")]
+position = Vector2(796, 159)
+initial_direction = -1
+
+[node name="MagicCube1" parent="." instance=ExtResource("18_cube")]
+position = Vector2(960, 108)
+
+[node name="IceZone1" parent="." instance=ExtResource("14_ice")]
+position = Vector2(1130, 216)
+zone_width = 210.0
+
+[node name="CandyFerry" parent="." instance=ExtResource("15_mplat")]
+position = Vector2(1240, 204)
+movement_mode = 1
+travel_distance = 92.0
+trigger_mode = 0
+theme_style = 5
+width_tiles = 3
+
+[node name="TreasureChest1" parent="." instance=ExtResource("19_chest")]
+z_index = -1
+position = Vector2(1128, 77)
+bonus_powerup_drop = 0
+
+[node name="FrostySnowman2" parent="." instance=ExtResource("22_frosty")]
+position = Vector2(1680, 200)
+initial_direction = -1
+
+[node name="SlidePenguin1" parent="." instance=ExtResource("30_penguin")]
+position = Vector2(1160, 206)
+initial_direction = -1
+
+[node name="IceZone2" parent="." instance=ExtResource("14_ice")]
+position = Vector2(1560, 216)
+zone_width = 180.0
+
+[node name="SlidePenguin2" parent="." instance=ExtResource("30_penguin")]
+position = Vector2(1570, 206)
+initial_direction = -1
+
+[node name="FrostySeal1" parent="." instance=ExtResource("31_seal")]
+position = Vector2(1268, 234)
+water_surface_y = 234.0
+start_delay_offset = 0.0
+
+[node name="FrostySeal2" parent="." instance=ExtResource("31_seal")]
+position = Vector2(1300, 234)
+water_surface_y = 234.0
+start_delay_offset = 1.35
+
+[node name="FallingIcicle1" parent="." instance=ExtResource("27_icicle")]
+position = Vector2(940, 150)
+
+[node name="FallingIcicle2" parent="." instance=ExtResource("27_icicle")]
+position = Vector2(1140, 106)
+
+[node name="FallingIcicle3" parent="." instance=ExtResource("27_icicle")]
+position = Vector2(1740, 172)
+
+[node name="FallingIcicle4" parent="." instance=ExtResource("27_icicle")]
+position = Vector2(2380, 194)
+
+[node name="HotCocoa1" parent="." instance=ExtResource("29_cocoa")]
+position = Vector2(1490, 204)
+
+[node name="CheckpointLantern" parent="." instance=ExtResource("33_checkpoint")]
+position = Vector2(2465, 182)
+
+[node name="SecretWallXmas" parent="." instance=ExtResource("34_secret")]
+position = Vector2(1400, 194)
+winter_theme = true
+bonus_powerup_type = 1
+
+[node name="HotCocoa2" parent="." instance=ExtResource("29_cocoa")]
+position = Vector2(2485, 204)
+
+[node name="JingleOwlSquadronWave" parent="." instance=ExtResource("24_owls")]
+position = Vector2(1610, 148)
+owl_count = 4
+member_spacing_time = 0.26
+formation_pattern = 0
+fly_direction = -1
+fly_speed = 76.0
+wave_amplitude = 26.0
+wave_frequency = 3.0
+activation_distance = 280.0
+allow_ornament_drops = true
+squadron_fire_interval = 1.75
+drop_squadron_bonus = true
+
+[node name="MagicCube2" parent="." instance=ExtResource("18_cube")]
+position = Vector2(1740, 132)
+
+[node name="MagicBroomPickup" parent="." instance=ExtResource("21_broom")]
+z_index = -1
+position = Vector2(1956, 114)
+
+[node name="GoldenStarArc1" parent="." instance=ExtResource("17_star")]
+position = Vector2(1940, 104)
+
+[node name="GoldenStarArc2" parent="." instance=ExtResource("17_star")]
+position = Vector2(1972, 104)
+
+[node name="GiftTrampoline2" parent="." instance=ExtResource("13_gift")]
+position = Vector2(2160, 216)
+
+[node name="SnowLift" parent="." instance=ExtResource("15_mplat")]
+position = Vector2(2280, 196)
+movement_mode = 0
+travel_distance = -78.0
+trigger_mode = 0
+theme_style = 4
+width_tiles = 3
+
+[node name="MagicCube3" parent="." instance=ExtResource("18_cube")]
+position = Vector2(2376, 152)
+
+[node name="GingerbreadGuard2" parent="." instance=ExtResource("23_ginger")]
+position = Vector2(2450, 203)
+initial_direction = -1
+
+[node name="JingleOwlSquadronFlock" parent="." instance=ExtResource("24_owls")]
+position = Vector2(2320, 128)
+owl_count = 4
+member_spacing_time = 0.28
+formation_pattern = 3
+fly_direction = -1
+fly_speed = 74.0
+wave_amplitude = 26.0
+patrol_span = 190.0
+allow_ornament_drops = true
+squadron_fire_interval = 1.75
+drop_squadron_bonus = true
+
+[node name="GiftTrampoline3" parent="." instance=ExtResource("13_gift")]
+position = Vector2(2615, 216)
+
+[node name="GiftTrampoline4" parent="." instance=ExtResource("13_gift")]
+position = Vector2(2955, 216)
+
+[node name="BossArenaBarrier" type="StaticBody2D" parent="."]
+position = Vector2(2544, 130)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossArenaBarrier"]
+shape = SubResource("RectangleShape2D_barrier")
+disabled = true
+
+[node name="IceWall" type="ColorRect" parent="BossArenaBarrier"]
+visible = false
+offset_left = -7.0
+offset_top = -120.0
+offset_right = 7.0
+offset_bottom = 120.0
+color = Color(0.56, 0.92, 1, 0.42)
+
+[node name="HolidayGrinchBoss" parent="." instance=ExtResource("32_grinch")]
+position = Vector2(2890, 187)
+arena_left_x = 2560.0
+arena_right_x = 3070.0
+activation_x = 2585.0
+
+[node name="StageExitGate" parent="." instance=ExtResource("16_exit")]
+z_index = -2
+position = Vector2(3035, 190)
+next_scene = "res://scenes/ui/title_screen.tscn"
+gate_title = "North Pole Archway"
+locked_hint_template = "The festive archway is sealed! Shatter %d more Holiday Cube(s) to unlock the North Pole!"
+require_boss_defeated = true
+boss_locked_hint = "The Holiday Grinch is blocking the North Pole Archway! Defeat him first!"
+show_clear_summary = true
+stage_display_name = "STARLIGHT SNOW VILLAGE"
+boss_display_name = "THE HOLIDAY GRINCH ★"
+stage_key = "stage_christmas"
+
+[node name="Emily" parent="." instance=ExtResource("25_emily")]
+position = Vector2(72, 198)
+
+[node name="HUD" parent="." instance=ExtResource("26_hud")]
+process_mode = 3
+layer = 10

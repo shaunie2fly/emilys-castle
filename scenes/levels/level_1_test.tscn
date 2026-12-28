@@ -1,0 +1,180 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/level_1_test.gd" id="1_v8igu"]
+[ext_resource type="Texture2D" path="res://art/world/bg_sky.png" id="2_jvem0"]
+[ext_resource type="Texture2D" path="res://art/world/bg_hills.png" id="3_1wj7i"]
+[ext_resource type="Texture2D" path="res://art/world/bg_forest.png" id="4_gfp0l"]
+[ext_resource type="TileSet" path="res://art/world/ground_tileset.tres" id="5_ol6hm"]
+[ext_resource type="PackedScene" path="res://scenes/entities/old_wise_tree.tscn" id="6_nya0r"]
+[ext_resource type="Script" path="res://scripts/old_wise_tree.gd" id="7_5rnhd"]
+[ext_resource type="PackedScene" path="res://scenes/items/fruit_bush.tscn" id="8_6juaj"]
+[ext_resource type="Script" path="res://scripts/fruit_bush.gd" id="9_duh6j"]
+[ext_resource type="PackedScene" path="res://scenes/items/magic_cube.tscn" id="10_uajot"]
+[ext_resource type="Script" path="res://scripts/magic_cube.gd" id="11_ofgjo"]
+[ext_resource type="PackedScene" path="res://scenes/world/emilys_castle_gate.tscn" id="12_8skf1"]
+[ext_resource type="Script" path="res://scripts/emilys_castle_gate.gd" id="13_1bw5s"]
+[ext_resource type="PackedScene" path="res://scenes/entities/emily.tscn" id="14_w8bw0"]
+[ext_resource type="Script" path="res://scripts/emily.gd" id="15_vtass"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rainbow_monster.tscn" id="16_pd7ir"]
+[ext_resource type="Script" path="res://scripts/rainbow_monster.gd" id="17_gu2i3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="18_diy6r"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="19_wt81m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4vfn"]
+size = Vector2(68, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0ka2"]
+size = Vector2(16, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vabli"]
+size = Vector2(16, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lo4xl"]
+size = Vector2(1580, 16)
+
+[node name="Level1Test" type="Node2D" unique_id=1636373375]
+script = ExtResource("1_v8igu")
+
+[node name="ParallaxSky" type="Parallax2D" parent="." unique_id=1391545324]
+z_index = -30
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(806.4, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxSky" unique_id=471205909]
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_jvem0")
+centered = false
+
+[node name="ParallaxHills" type="Parallax2D" parent="." unique_id=989935063]
+z_index = -20
+scroll_scale = Vector2(0.3, 0.05)
+repeat_size = Vector2(492.8, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxHills" unique_id=1122233466]
+position = Vector2(0, 125)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_1wj7i")
+centered = false
+
+[node name="ParallaxForest" type="Parallax2D" parent="." unique_id=351678824]
+z_index = -10
+scroll_scale = Vector2(0.55, 0.1)
+repeat_size = Vector2(403.2, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxForest" unique_id=2076149974]
+position = Vector2(0, 102)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_gfp0l")
+centered = false
+
+[node name="GroundTiles" type="TileMapLayer" parent="." unique_id=1651132084]
+position = Vector2(0, -4)
+scale = Vector2(1, 1)
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAAAAAEAAAAAAAwAAAAAAAEAAAABAAoAAAABAAAAAAABAAsAAAABAAEAAAABAAwAAAABAAEAAAACAAoAAAABAAAAAAACAAsAAAABAAEAAAACAAwAAAABAAEAAAADAAoAAAABAAAAAAADAAsAAAABAAEAAAADAAwAAAABAAEAAAAEAAoAAAABAAAAAAAEAAsAAAABAAEAAAAEAAwAAAABAAEAAAAFAAoAAAABAAAAAAAFAAsAAAABAAEAAAAFAAwAAAABAAEAAAAGAAoAAAABAAAAAAAGAAsAAAABAAEAAAAGAAwAAAABAAEAAAAHAAoAAAABAAAAAAAHAAsAAAABAAEAAAAHAAwAAAABAAEAAAAIAAoAAAABAAAAAAAIAAsAAAABAAEAAAAIAAwAAAABAAEAAAAJAAoAAAABAAAAAAAJAAsAAAABAAEAAAAJAAwAAAABAAEAAAAKAAoAAAABAAAAAAAKAAsAAAABAAEAAAAKAAwAAAABAAEAAAALAAoAAAABAAAAAAALAAsAAAABAAEAAAALAAwAAAABAAEAAAAMAAoAAAABAAAAAAAMAAsAAAABAAEAAAAMAAwAAAABAAEAAAANAAoAAAABAAAAAAANAAsAAAABAAEAAAANAAwAAAABAAEAAAAOAAoAAAABAAAAAAAOAAsAAAABAAEAAAAOAAwAAAABAAEAAAAPAAoAAAABAAAAAAAPAAsAAAABAAEAAAAPAAwAAAABAAEAAAAQAAoAAAABAAAAAAAQAAsAAAABAAEAAAAQAAwAAAABAAEAAAARAAoAAAABAAAAAAARAAsAAAABAAEAAAARAAwAAAABAAEAAAASAAoAAAABAAAAAAASAAsAAAABAAEAAAASAAwAAAABAAEAAAATAAoAAAABAAAAAAATAAsAAAABAAEAAAATAAwAAAABAAEAAAAUAAoAAAABAAAAAAAUAAsAAAABAAEAAAAUAAwAAAABAAEAAAAVAAoAAAABAAAAAAAVAAsAAAABAAEAAAAVAAwAAAABAAEAAAAWAAoAAAABAAAAAAAWAAsAAAABAAEAAAAWAAwAAAABAAEAAAAXAAoAAAABAAAAAAAXAAsAAAABAAEAAAAXAAwAAAABAAEAAAAYAAoAAAABAAAAAAAYAAsAAAABAAEAAAAYAAwAAAABAAEAAAAZAAoAAAABAAAAAAAZAAsAAAABAAEAAAAZAAwAAAABAAEAAAAaAAoAAAABAAAAAAAaAAsAAAABAAEAAAAaAAwAAAABAAEAAAAbAAoAAAABAAAAAAAbAAsAAAABAAEAAAAbAAwAAAABAAEAAAAcAAoAAAABAAAAAAAcAAsAAAABAAEAAAAcAAwAAAABAAEAAAAdAAoAAAABAAAAAAAdAAsAAAABAAEAAAAdAAwAAAABAAEAAAAeAAoAAAABAAAAAAAeAAsAAAABAAEAAAAeAAwAAAABAAEAAAAfAAoAAAABAAAAAAAfAAsAAAABAAEAAAAfAAwAAAABAAEAAAAgAAoAAAABAAAAAAAgAAsAAAABAAEAAAAgAAwAAAABAAEAAAAhAAoAAAABAAAAAAAhAAsAAAABAAEAAAAhAAwAAAABAAEAAAAiAAoAAAABAAAAAAAiAAsAAAABAAEAAAAiAAwAAAABAAEAAAAjAAoAAAABAAAAAAAjAAsAAAABAAEAAAAjAAwAAAABAAEAAAAkAAoAAAABAAAAAAAkAAsAAAABAAEAAAAkAAwAAAABAAEAAAAlAAoAAAABAAAAAAAlAAsAAAABAAEAAAAlAAwAAAABAAEAAAAmAAoAAAABAAAAAAAmAAsAAAABAAEAAAAmAAwAAAABAAEAAAAnAAoAAAABAAAAAAAnAAsAAAABAAEAAAAnAAwAAAABAAEAAAAoAAoAAAABAAAAAAAoAAsAAAABAAEAAAAoAAwAAAABAAEAAAApAAoAAAABAAAAAAApAAsAAAABAAEAAAApAAwAAAABAAEAAAAqAAoAAAABAAAAAAAqAAsAAAABAAEAAAAqAAwAAAABAAEAAAArAAoAAAABAAAAAAArAAsAAAABAAEAAAArAAwAAAABAAEAAAAsAAoAAAABAAAAAAAsAAsAAAABAAEAAAAsAAwAAAABAAEAAAAtAAoAAAABAAAAAAAtAAsAAAABAAEAAAAtAAwAAAABAAEAAAAuAAoAAAABAAAAAAAuAAsAAAABAAEAAAAuAAwAAAABAAEAAAAvAAoAAAACAAAAAAAvAAsAAAACAAEAAAAvAAwAAAACAAEAAAAzAAoAAAAAAAAAAAAzAAsAAAAAAAEAAAAzAAwAAAAAAAEAAAA0AAoAAAABAAAAAAA0AAsAAAABAAEAAAA0AAwAAAABAAEAAAA1AAoAAAABAAAAAAA1AAsAAAABAAEAAAA1AAwAAAABAAEAAAA2AAoAAAABAAAAAAA2AAsAAAABAAEAAAA2AAwAAAABAAEAAAA3AAoAAAABAAAAAAA3AAsAAAABAAEAAAA3AAwAAAABAAEAAAA4AAoAAAABAAAAAAA4AAsAAAABAAEAAAA4AAwAAAABAAEAAAA5AAoAAAABAAAAAAA5AAsAAAABAAEAAAA5AAwAAAABAAEAAAA6AAoAAAABAAAAAAA6AAsAAAABAAEAAAA6AAwAAAABAAEAAAA7AAoAAAABAAAAAAA7AAsAAAABAAEAAAA7AAwAAAABAAEAAAA8AAoAAAABAAAAAAA8AAsAAAABAAEAAAA8AAwAAAABAAEAAAA9AAoAAAABAAAAAAA9AAsAAAABAAEAAAA9AAwAAAABAAEAAAA+AAoAAAABAAAAAAA+AAsAAAABAAEAAAA+AAwAAAABAAEAAAA/AAoAAAABAAAAAAA/AAsAAAABAAEAAAA/AAwAAAABAAEAAABAAAoAAAACAAAAAABAAAsAAAACAAEAAABAAAwAAAACAAEAAAAGAAgA//////////8HAAgA//////////8IAAgA//////////8JAAgA//////////8MAAcAAAAAAAAAAAANAAcAAAABAAAAAAAOAAcAAAABAAAAAAAPAAcAAAACAAAAAAASAAcAAAAAAAAAAAATAAcAAAABAAAAAAAUAAcAAAABAAAAAAAVAAcAAAABAAAAAAAWAAcAAAABAAAAAAAXAAcAAAABAAAAAAAYAAcAAAABAAAAAAAZAAcAAAACAAAAAAAdAAQAAAAAAAAAAAAeAAQAAAABAAAAAAAfAAQAAAABAAAAAAAgAAQAAAABAAAAAAAhAAQAAAABAAAAAAAiAAQAAAACAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAABAAAAAAAIAAcAAAABAAAAAAAJAAcAAAACAAAAAAA=")
+tile_set = ExtResource("5_ol6hm")
+
+[node name="MoatWater" type="ColorRect" parent="." unique_id=520778075]
+z_index = -2
+offset_left = 1150.0
+offset_top = 232.0
+offset_right = 1226.0
+offset_bottom = 276.0
+color = Color(0.24, 0.62, 0.92, 0.85)
+
+[node name="MoatHazard" type="Area2D" parent="." unique_id=293063543]
+position = Vector2(1188, 256)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MoatHazard" unique_id=1770169329]
+shape = SubResource("RectangleShape2D_r4vfn")
+
+[node name="LevelBounds" type="StaticBody2D" parent="." unique_id=290842134]
+collision_mask = 0
+
+[node name="LeftWall" type="CollisionShape2D" parent="LevelBounds" unique_id=833233753]
+position = Vector2(-8, 60)
+shape = SubResource("RectangleShape2D_k0ka2")
+
+[node name="RightWall" type="CollisionShape2D" parent="LevelBounds" unique_id=1359863327]
+position = Vector2(1568, 60)
+shape = SubResource("RectangleShape2D_vabli")
+
+[node name="CeilingWall" type="CollisionShape2D" parent="LevelBounds" unique_id=1169431194]
+position = Vector2(780, -128)
+shape = SubResource("RectangleShape2D_lo4xl")
+
+[node name="OldWiseTree" type="Area2D" parent="." unique_id=13818069 instance=ExtResource("6_nya0r")]
+z_index = -1
+position = Vector2(170, 177)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_5rnhd")
+
+[node name="FruitBush1" type="Area2D" parent="." unique_id=80475050 instance=ExtResource("8_6juaj")]
+z_index = -1
+position = Vector2(255, 201)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("9_duh6j")
+
+[node name="FruitBush2" type="Area2D" parent="." unique_id=1870626772 instance=ExtResource("8_6juaj")]
+z_index = -1
+position = Vector2(695, 201)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("9_duh6j")
+
+[node name="MagicCube1" type="StaticBody2D" parent="." unique_id=2114597033 instance=ExtResource("10_uajot")]
+position = Vector2(200, 124)
+collision_mask = 0
+script = ExtResource("11_ofgjo")
+
+[node name="MagicCube2" type="StaticBody2D" parent="." unique_id=1834346077 instance=ExtResource("10_uajot")]
+position = Vector2(768, 58)
+collision_mask = 0
+script = ExtResource("11_ofgjo")
+
+[node name="MagicCube3" type="StaticBody2D" parent="." unique_id=1896089384 instance=ExtResource("10_uajot")]
+position = Vector2(960, 184)
+collision_mask = 0
+script = ExtResource("11_ofgjo")
+
+[node name="EmilysCastleGate" type="Node2D" parent="." unique_id=1565654317 instance=ExtResource("12_8skf1")]
+z_index = -3
+position = Vector2(1390, 156)
+script = ExtResource("13_1bw5s")
+
+[node name="Emily" type="CharacterBody2D" parent="." unique_id=1132747695 instance=ExtResource("14_w8bw0")]
+position = Vector2(72, 198)
+collision_layer = 2
+script = ExtResource("15_vtass")
+
+[node name="RainbowMonster1" type="CharacterBody2D" parent="." unique_id=1419719458 instance=ExtResource("16_pd7ir")]
+position = Vector2(380, 198)
+collision_layer = 4
+script = ExtResource("17_gu2i3")
+
+[node name="RainbowMonster2" type="CharacterBody2D" parent="." unique_id=2072329329 instance=ExtResource("16_pd7ir")]
+position = Vector2(528, 134)
+collision_layer = 4
+script = ExtResource("17_gu2i3")
+initial_direction = -1
+
+[node name="RainbowMonster3" type="CharacterBody2D" parent="." unique_id=1446138967 instance=ExtResource("16_pd7ir")]
+position = Vector2(850, 198)
+collision_layer = 4
+script = ExtResource("17_gu2i3")
+
+[node name="RainbowMonster4" type="CharacterBody2D" parent="." unique_id=1263535009 instance=ExtResource("16_pd7ir")]
+position = Vector2(1040, 198)
+collision_layer = 4
+script = ExtResource("17_gu2i3")
+initial_direction = -1
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1425550896 instance=ExtResource("18_diy6r")]
+layer = 10
+script = ExtResource("19_wt81m")

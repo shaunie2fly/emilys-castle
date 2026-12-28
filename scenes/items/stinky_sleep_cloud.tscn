@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/stinky_sleep_cloud.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="Gradient_mist"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.72, 0.94, 0.56, 0.85, 0.76, 0.66, 0.94, 0.55, 0.72, 0.62, 0.92, 0)
+
+[node name="StinkySleepCloud" type="Area2D"]
+z_index = 4
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="MistParticles" type="CPUParticles2D" parent="."]
+amount = 10
+lifetime = 0.7
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -16)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 1.4
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_mist")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.46, 0.46)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")

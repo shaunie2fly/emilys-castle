@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ornament_projectile.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="Gradient_orn"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.94, 0.5, 0.95, 1, 0.45, 0.6, 0.75, 1, 0.9, 0.45, 0)
+
+[node name="OrnamentProjectile" type="Area2D"]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="SparkTrail" type="CPUParticles2D" parent="."]
+amount = 6
+lifetime = 0.34
+emission_shape = 1
+emission_sphere_radius = 2.5
+direction = Vector2(0, -1)
+spread = 50.0
+gravity = Vector2(0, 10)
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_orn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.24, 0.24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")

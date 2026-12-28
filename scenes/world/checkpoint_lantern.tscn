@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint_lantern.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(28, 72)
+
+[sub_resource type="Gradient" id="Gradient_cp"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.96, 0.62, 1, 0.52, 0.92, 1, 0.85, 1, 1, 1, 0)
+
+[node name="CheckpointLantern" type="Area2D"]
+z_index = -1
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.9, 0.9)
+
+[node name="LanternGlow" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(0, -18)
+color = Color(0.56, 0.88, 1, 0.22)
+polygon = PackedVector2Array(-10, -4, -7, -10, 0, -12, 7, -10, 10, -4, 10, 4, 7, 10, 0, 12, -7, 10, -10, 4)
+
+[node name="Sparkles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -18)
+emitting = false
+amount = 18
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.85
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 20)
+initial_velocity_min = 20.0
+initial_velocity_max = 52.0
+scale_amount_min = 1.4
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_cp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")

@@ -1,0 +1,521 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/ui/Hearts_HUD_UI_Spritesheet.png" id="2_hud_tex"]
+[ext_resource type="FontFile" path="res://art/ui/emilys_castle_display_font.fnt" id="3_display_font"]
+
+[sub_resource type="Gradient" id="Gradient_golden_sparkle"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 0.98, 0.78, 1, 1, 0.84, 0.28, 0.85, 1, 0.72, 0.45, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.14, 0.08, 0.22, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.32, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_script")
+
+[node name="DamageFlash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.14, 0.22, 0)
+
+[node name="TopLeft" type="HBoxContainer" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 42.0
+theme_override_constants/separation = 6
+
+[node name="PortraitFrame" type="TextureRect" parent="TopLeft"]
+texture_filter = 4
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarsColumn" type="VBoxContainer" parent="TopLeft"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="HeartsRow" type="HBoxContainer" parent="TopLeft/BarsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Heart1" type="TextureRect" parent="TopLeft/BarsColumn/HeartsRow"]
+texture_filter = 4
+custom_minimum_size = Vector2(17, 15)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="TopLeft/BarsColumn/HeartsRow"]
+texture_filter = 4
+custom_minimum_size = Vector2(17, 15)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="TopLeft/BarsColumn/HeartsRow"]
+texture_filter = 4
+custom_minimum_size = Vector2(17, 15)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BonusHeart" type="TextureRect" parent="TopLeft/BarsColumn/HeartsRow"]
+visible = false
+texture_filter = 4
+custom_minimum_size = Vector2(17, 15)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BonusHeartSparkles" type="CPUParticles2D" parent="TopLeft/BarsColumn/HeartsRow/BonusHeart"]
+position = Vector2(8.5, 7.5)
+emitting = false
+amount = 10
+lifetime = 0.75
+preprocess = 0.35
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 8.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_golden_sparkle")
+
+[node name="GlintA" type="Polygon2D" parent="TopLeft/BarsColumn/HeartsRow/BonusHeart"]
+position = Vector2(14, 3)
+color = Color(1, 0.98, 0.8, 1)
+polygon = PackedVector2Array(0, -3.2, 0.85, -0.85, 3.2, 0, 0.85, 0.85, 0, 3.2, -0.85, 0.85, -3.2, 0, -0.85, -0.85)
+
+[node name="GlintB" type="Polygon2D" parent="TopLeft/BarsColumn/HeartsRow/BonusHeart"]
+position = Vector2(3, 12)
+scale = Vector2(0.75, 0.75)
+color = Color(1, 0.92, 0.55, 1)
+polygon = PackedVector2Array(0, -3.2, 0.85, -0.85, 3.2, 0, 0.85, 0.85, 0, 3.2, -0.85, 0.85, -3.2, 0, -0.85, -0.85)
+
+[node name="MagicBar" type="TextureProgressBar" parent="TopLeft/BarsColumn"]
+texture_filter = 4
+custom_minimum_size = Vector2(92, 11)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+nine_patch_stretch = true
+
+[node name="ActivePowerups" type="HBoxContainer" parent="."]
+offset_left = 6.0
+offset_top = 42.0
+offset_right = 156.0
+offset_bottom = 68.0
+theme_override_constants/separation = 4
+
+[node name="ComboLabel" type="Label" parent="."]
+visible = false
+texture_filter = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -126.0
+offset_top = 38.0
+offset_right = -6.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 0.9, 0.28, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.08, 0.22, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_display_font")
+theme_override_font_sizes/font_size = 12
+text = "2X COMBO!"
+horizontal_alignment = 2
+
+[node name="TopRight" type="HBoxContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -228.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 36.0
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="StarCounter" type="HBoxContainer" parent="TopRight"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="StarIcon" type="TextureRect" parent="TopRight/StarCounter"]
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StarLabel" type="Label" parent="TopRight/StarCounter"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.231, 0.137, 0.212, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_display_font")
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="CubeSlots" type="HBoxContainer" parent="TopRight"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 3
+
+[node name="BootsBadge" type="TextureRect" parent="TopRight"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WandSlot" type="TextureRect" parent="TopRight"]
+texture_filter = 4
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WandIcon" type="TextureRect" parent="TopRight/WandSlot"]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyBadge" type="Label" parent="TopRight/WandSlot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = -1.0
+offset_bottom = 0.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.14, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 7
+text = "Z"
+horizontal_alignment = 2
+
+[node name="BroomSlot" type="TextureRect" parent="TopRight"]
+texture_filter = 4
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BroomIcon" type="TextureRect" parent="TopRight/BroomSlot"]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyBadge" type="Label" parent="TopRight/BroomSlot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = -1.0
+offset_bottom = 0.0
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.14, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 7
+text = "B"
+horizontal_alignment = 2
+
+[node name="ToastLabel" type="Label" parent="."]
+visible = false
+texture_filter = 1
+anchor_right = 1.0
+offset_top = 42.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.231, 0.137, 0.212, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_display_font")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="UnlockBanner" type="PanelContainer" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -224.0
+offset_top = 40.0
+offset_right = 224.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="BannerLabel" type="Label" parent="UnlockBanner"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.231, 0.137, 0.212, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_display_font")
+theme_override_font_sizes/font_size = 12
+text = "★ ALL STAR CUBES FREED — CASTLE GATE UNLOCKED! ★"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialoguePanel" type="Control" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -84.0
+offset_right = 190.0
+offset_bottom = -8.0
+
+[node name="Frame" type="NinePatchRect" parent="DialoguePanel"]
+texture_filter = 4
+layout_mode = 0
+offset_right = 760.0
+offset_bottom = 152.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hud_tex")
+region_rect = Rect2(51, 768, 711, 205)
+patch_margin_left = 26
+patch_margin_top = 32
+patch_margin_right = 26
+patch_margin_bottom = 32
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 9.0
+offset_right = 350.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.231, 0.137, 0.212, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 25.0
+offset_right = 344.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.231, 0.137, 0.212, 1)
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+
+[node name="ContinueArrow" type="TextureRect" parent="DialoguePanel"]
+texture_filter = 4
+layout_mode = 0
+offset_left = 348.0
+offset_top = 54.0
+offset_right = 362.0
+offset_bottom = 64.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PauseOverlay" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.04, 0.14, 0.68)
+
+[node name="CenterBox" type="PanelContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -132.0
+offset_right = 120.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/CenterBox"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="TitleLabel" type="Label" parent="PauseOverlay/CenterBox/VBox"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.231, 0.137, 0.212, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_display_font")
+theme_override_font_sizes/font_size = 16
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Resume"
+
+[node name="RestartBtn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Restart Stage"
+
+[node name="Stage1Btn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Jump to Stage 1 (Woods)"
+
+[node name="Stage2Btn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Jump to Stage 2 (Sky Islands)"
+
+[node name="CastleBtn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Jump to Castle Preview"
+
+[node name="ChristmasBtn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 9
+text = "★ Christmas Bonus Stage ★"
+
+[node name="TitleBtn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Return to Title Screen"
+
+[node name="RumbleBtn" type="Button" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Controller Rumble: ON"
+
+[node name="AudioSliders" type="VBoxContainer" parent="PauseOverlay/CenterBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MasterRow" type="HBoxContainer" parent="PauseOverlay/CenterBox/VBox/AudioSliders"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseOverlay/CenterBox/VBox/AudioSliders/MasterRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="PauseOverlay/CenterBox/VBox/AudioSliders/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicRow" type="HBoxContainer" parent="PauseOverlay/CenterBox/VBox/AudioSliders"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseOverlay/CenterBox/VBox/AudioSliders/MusicRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="PauseOverlay/CenterBox/VBox/AudioSliders/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="SfxRow" type="HBoxContainer" parent="PauseOverlay/CenterBox/VBox/AudioSliders"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseOverlay/CenterBox/VBox/AudioSliders/SfxRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "SFX"
+
+[node name="SfxSlider" type="HSlider" parent="PauseOverlay/CenterBox/VBox/AudioSliders/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.9

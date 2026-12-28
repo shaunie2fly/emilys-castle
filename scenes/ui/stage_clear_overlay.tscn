@@ -1,0 +1,174 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_clear_overlay.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://art/ui/emilys_castle_display_font.fnt" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.11, 0.07, 0.19, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.38, 0.98)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[node name="StageClearOverlay" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.04, 0.12, 0.62)
+
+[node name="Card" type="PanelContainer" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -98.0
+offset_right = 158.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Backdrop/Card"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Backdrop/Card/VBox"]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "★ STAGE CLEAR! ★"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Backdrop/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "STARLIGHT SNOW VILLAGE"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Backdrop/Card/VBox"]
+layout_mode = 2
+
+[node name="Stats" type="VBoxContainer" parent="Backdrop/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StarsRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/StarsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 9
+text = "STARS COLLECTED"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/StarsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.36, 1)
+theme_override_font_sizes/font_size = 9
+text = "0"
+
+[node name="CubesRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/CubesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 9
+text = "HOLIDAY CUBES"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/CubesRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 9
+text = "3 / 3"
+
+[node name="BossRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/BossRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 9
+text = "BOSS DEFEATED"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/BossRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 1, 0.52, 1)
+theme_override_font_sizes/font_size = 9
+text = "THE HOLIDAY GRINCH ★"
+
+[node name="TimeRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/TimeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 9
+text = "CLEAR TIME"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/TimeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 9
+text = "00:00"
+
+[node name="BestRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+visible = false
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/BestRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.82, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 9
+text = "BEST RECORD"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/BestRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 9
+text = "00:00 (0★)"
+
+[node name="RecordBadge" type="Label" parent="Backdrop/Card/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 9
+text = "★ NEW RECORD! ★"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Backdrop/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PromptLabel" type="Label" parent="Backdrop/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
+theme_override_font_sizes/font_size = 9
+text = "PRESS ANY BUTTON TO CONTINUE"
+horizontal_alignment = 1

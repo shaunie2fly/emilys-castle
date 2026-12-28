@@ -1,0 +1,125 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/castle_interior_preview.gd" id="1_jkf7y"]
+[ext_resource type="Texture2D" path="res://art/world/Castle_Tileset.png" id="2_nf51o"]
+[ext_resource type="TileSet" path="res://art/world/castle_tileset.tres" id="3_epnec"]
+[ext_resource type="PackedScene" path="res://scenes/world/castle_star_tree.tscn" id="4_2627m"]
+[ext_resource type="Script" path="res://scripts/castle_star_tree.gd" id="5_tvt0d"]
+[ext_resource type="PackedScene" path="res://scenes/entities/emily.tscn" id="6_a4w2t"]
+[ext_resource type="Script" path="res://scripts/emily.gd" id="7_i23d7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_roc68"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="9_x4mmh"]
+[ext_resource type="Script" path="res://scripts/tile_variator.gd" id="10_tvar"]
+
+[node name="CastleInteriorPreview" type="Node2D" unique_id=1371823784]
+script = ExtResource("1_jkf7y")
+
+[node name="RoyalBackdrop" type="ColorRect" parent="." unique_id=457877345]
+z_index = -30
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.14, 0.1, 0.22, 1)
+
+[node name="WindowLeft" type="Sprite2D" parent="." unique_id=1482794475]
+z_index = -10
+position = Vector2(130, 128)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(609, 588, 113, 170)
+
+[node name="WindowRight" type="Sprite2D" parent="." unique_id=146827604]
+z_index = -10
+position = Vector2(350, 128)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(609, 588, 113, 170)
+
+[node name="BannerLeft" type="Sprite2D" parent="." unique_id=652411167]
+z_index = -10
+position = Vector2(72, 134)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(281, 808, 129, 185)
+
+[node name="BannerRight" type="Sprite2D" parent="." unique_id=467952730]
+z_index = -10
+position = Vector2(408, 134)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(281, 808, 129, 185)
+
+[node name="PillarLeft" type="Sprite2D" parent="." unique_id=1605247028]
+z_index = -10
+position = Vector2(204, 174)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(583, 814, 93, 180)
+
+[node name="PillarRight" type="Sprite2D" parent="." unique_id=457931008]
+z_index = -10
+position = Vector2(424, 174)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(583, 814, 93, 180)
+
+[node name="TorchLeft" type="Sprite2D" parent="." unique_id=468701972]
+z_index = -10
+position = Vector2(168, 142)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(464, 791, 55, 172)
+
+[node name="TorchRight" type="Sprite2D" parent="." unique_id=1474009055]
+z_index = -10
+position = Vector2(246, 142)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_nf51o")
+region_enabled = true
+region_rect = Rect2(464, 791, 55, 172)
+
+[node name="CastleTiles" type="TileMapLayer" parent="." unique_id=1538316703]
+position = Vector2(-12, 4)
+scale = Vector2(1, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAoAAAABAAEAAAAAAAsAAAABAAIAAAABAAAAAAABAAAAAAABAAoAAAABAAEAAAABAAsAAAABAAIAAAACAAAAAAABAAAAAAACAAoAAAABAAEAAAACAAsAAAABAAIAAAADAAAAAAABAAAAAAADAAoAAAABAAEAAAADAAsAAAABAAIAAAAEAAAAAAABAAAAAAAEAAoAAAABAAEAAAAEAAsAAAABAAIAAAAFAAAAAAABAAAAAAAFAAoAAAABAAEAAAAFAAsAAAABAAIAAAAGAAAAAAABAAAAAAAGAAoAAAABAAEAAAAGAAsAAAABAAIAAAAHAAAAAAABAAAAAAAHAAoAAAABAAEAAAAHAAsAAAABAAIAAAAIAAAAAAABAAAAAAAIAAoAAAABAAEAAAAIAAsAAAABAAIAAAAJAAAAAAABAAAAAAAJAAoAAAABAAEAAAAJAAsAAAABAAIAAAAKAAAAAAABAAAAAAAKAAoAAAABAAEAAAAKAAsAAAABAAIAAAALAAAAAAABAAAAAAALAAoAAAABAAEAAAALAAsAAAABAAIAAAAMAAAAAAABAAAAAAAMAAoAAAABAAEAAAAMAAsAAAABAAIAAAANAAAAAAABAAAAAAANAAoAAAABAAEAAAANAAsAAAABAAIAAAAOAAAAAAABAAAAAAAOAAoAAAABAAEAAAAOAAsAAAABAAIAAAAPAAAAAAABAAAAAAAPAAoAAAABAAEAAAAPAAsAAAABAAIAAAAQAAAAAAABAAAAAAAQAAoAAAABAAEAAAAQAAsAAAABAAIAAAARAAAAAAABAAAAAAARAAoAAAABAAEAAAARAAsAAAABAAIAAAASAAAAAAABAAAAAAASAAoAAAABAAEAAAASAAsAAAABAAIAAAATAAAAAAABAAAAAAATAAoAAAABAAEAAAATAAsAAAABAAIAAAAUAAAAAAABAAAAAAAUAAoAAAABAAEAAAAUAAsAAAABAAIAAAAAAAEAAAAAAAEAAAAUAAEAAAACAAEAAAAAAAIAAAAAAAEAAAAUAAIAAAACAAEAAAAAAAMAAAAAAAEAAAAUAAMAAAACAAEAAAAAAAQAAAAAAAEAAAAUAAQAAAACAAEAAAAAAAUAAAAAAAEAAAAUAAUAAAACAAEAAAAAAAYAAAAAAAEAAAAUAAYAAAACAAEAAAAAAAcAAAAAAAEAAAAUAAcAAAACAAEAAAAAAAgAAAAAAAEAAAAUAAgAAAACAAEAAAAAAAkAAAAAAAEAAAAUAAkAAAACAAEAAAA=")
+tile_set = ExtResource("3_epnec")
+script = ExtResource("10_tvar")
+
+[node name="CastleStarTree" type="Area2D" parent="." unique_id=885347133 instance=ExtResource("4_2627m")]
+z_index = -1
+position = Vector2(320, 172)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_tvt0d")
+
+[node name="Emily" type="CharacterBody2D" parent="." unique_id=1333021590 instance=ExtResource("6_a4w2t")]
+position = Vector2(84, 198)
+collision_layer = 2
+script = ExtResource("7_i23d7")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1789835243 instance=ExtResource("8_roc68")]
+process_mode = 3
+layer = 10
+script = ExtResource("9_x4mmh")
+
+[node name="PreviewBanner" type="CanvasLayer" parent="." unique_id=179124374]
+layer = 15
+
+[node name="BannerLabel" type="Label" parent="PreviewBanner" unique_id=2022278725]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 42.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.976, 0.78, 0.31, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.137, 0.212, 0.96)
+theme_override_constants/outline_size = 3
+text = "Welcome to Emily's Castle! Stage 2 & Starlight Hall coming next — Press R to return to Whispering Woods"
+horizontal_alignment = 1
+autowrap_mode = 3

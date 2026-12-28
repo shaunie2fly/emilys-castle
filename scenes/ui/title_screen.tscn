@@ -1,0 +1,183 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/ui/Emilys_Castle_Title_Logo.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://art/ui/logo_sparkle_star.png" id="3_sparkle"]
+[ext_resource type="FontFile" path="res://art/ui/emilys_castle_display_font.fnt" id="4_font"]
+
+[sub_resource type="Gradient" id="Gradient_top_vignette"]
+colors = PackedColorArray(0.102, 0.051, 0.157, 0.36, 0.102, 0.051, 0.157, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_top"]
+gradient = SubResource("Gradient_top_vignette")
+width = 8
+height = 96
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_bottom_vignette"]
+colors = PackedColorArray(0.102, 0.051, 0.157, 0, 0.102, 0.051, 0.157, 0.44)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bottom"]
+gradient = SubResource("Gradient_bottom_vignette")
+width = 8
+height = 88
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_logo_sparkles"]
+offsets = PackedFloat32Array(0, 0.25, 0.55, 0.8, 1)
+colors = PackedColorArray(1, 0.984, 0.878, 1, 0.976, 0.78, 0.31, 0.95, 0.784, 0.294, 0.537, 0.85, 0.847, 0.706, 1, 0.7, 0.847, 0.706, 1, 0)
+
+[node name="TitleScreen" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="DemoHolder" type="Node2D" parent="."]
+
+[node name="DemoFadeLayer" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="DemoFadeRect" type="ColorRect" parent="DemoFadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.102, 0.051, 0.157, 0)
+
+[node name="TitleOverlay" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="TopVignette" type="TextureRect" parent="TitleOverlay"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_top")
+
+[node name="BottomVignette" type="TextureRect" parent="TitleOverlay"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bottom")
+
+[node name="LogoGroup" type="Node2D" parent="TitleOverlay"]
+position = Vector2(240, 82)
+
+[node name="LogoShadow" type="Sprite2D" parent="TitleOverlay/LogoGroup"]
+texture_filter = 1
+modulate = Color(0.231, 0.137, 0.212, 0.48)
+position = Vector2(2, 2)
+texture = ExtResource("2_logo")
+
+[node name="LogoSprite" type="Sprite2D" parent="TitleOverlay/LogoGroup"]
+texture_filter = 1
+texture = ExtResource("2_logo")
+
+[node name="LogoSparkles" type="CPUParticles2D" parent="TitleOverlay/LogoGroup"]
+amount = 26
+lifetime = 1.15
+preprocess = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(174, 34)
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -14)
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_logo_sparkles")
+
+[node name="StartBurst" type="CPUParticles2D" parent="TitleOverlay/LogoGroup"]
+emitting = false
+amount = 48
+lifetime = 0.85
+one_shot = true
+explosiveness = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(168, 28)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 18.0
+initial_velocity_max = 58.0
+scale_amount_min = 1.4
+scale_amount_max = 3.2
+color_ramp = SubResource("Gradient_logo_sparkles")
+
+[node name="TwinkleStars" type="Node2D" parent="TitleOverlay/LogoGroup"]
+
+[node name="TwinkleStar1" type="Sprite2D" parent="TitleOverlay/LogoGroup/TwinkleStars"]
+texture_filter = 1
+position = Vector2(-166, -10)
+texture = ExtResource("3_sparkle")
+
+[node name="TwinkleStar2" type="Sprite2D" parent="TitleOverlay/LogoGroup/TwinkleStars"]
+texture_filter = 1
+position = Vector2(-134, -36)
+texture = ExtResource("3_sparkle")
+
+[node name="TwinkleStar3" type="Sprite2D" parent="TitleOverlay/LogoGroup/TwinkleStars"]
+texture_filter = 1
+position = Vector2(-12, -32)
+texture = ExtResource("3_sparkle")
+
+[node name="TwinkleStar4" type="Sprite2D" parent="TitleOverlay/LogoGroup/TwinkleStars"]
+texture_filter = 1
+position = Vector2(62, -34)
+texture = ExtResource("3_sparkle")
+
+[node name="TwinkleStar5" type="Sprite2D" parent="TitleOverlay/LogoGroup/TwinkleStars"]
+texture_filter = 1
+position = Vector2(168, -14)
+texture = ExtResource("3_sparkle")
+
+[node name="TwinkleStar6" type="Sprite2D" parent="TitleOverlay/LogoGroup/TwinkleStars"]
+texture_filter = 1
+position = Vector2(146, 22)
+texture = ExtResource("3_sparkle")
+
+[node name="PromptLabel" type="Label" parent="TitleOverlay"]
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.231, 0.137, 0.212, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "PRESS ANY BUTTON TO START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HolidayBtn" type="Button" parent="TitleOverlay"]
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -27.0
+offset_right = -72.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.68, 0.96, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.45, 1)
+theme_override_font_sizes/font_size = 9
+text = "★ [X / Y-BTN] PLAY CHRISTMAS BONUS STAGE ★"
+flat = true
