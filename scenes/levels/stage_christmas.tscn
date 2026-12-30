@@ -560,6 +560,7 @@ position = Vector2(1490, 204)
 
 [node name="CheckpointLantern" parent="." instance=ExtResource("33_checkpoint")]
 position = Vector2(2465, 182)
+winter_theme = true
 
 [node name="SecretWallXmas" parent="." instance=ExtResource("34_secret")]
 position = Vector2(1400, 194)
