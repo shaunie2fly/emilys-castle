@@ -69,6 +69,8 @@ var _roar_dropped: bool = false
 var _phase3_pulse: float = 0.0
 var _flash_tween: Tween
 var _bar_tween: Tween
+var _trail_tween: Tween
+var _title_tween: Tween
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var throw_tip: Marker2D = $ThrowTip
@@ -76,6 +78,8 @@ var _bar_tween: Tween
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var boss_bar_layer: CanvasLayer = $BossBarLayer
+@onready var title_label: Label = $BossBarLayer/BarRoot/TitleLabel
+@onready var trail_bar: ProgressBar = $BossBarLayer/BarRoot/TrailBar
 @onready var hp_bar: ProgressBar = $BossBarLayer/BarRoot/HPBar
 
 
@@ -95,6 +99,8 @@ func _ready() -> void:
 	])
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
+	trail_bar.max_value = max_hp
+	trail_bar.value = hp
 	boss_bar_layer.visible = false
 	_apply_direction(-1)
 	_enter_state(State.DORMANT)
@@ -111,7 +117,14 @@ func reset_to_dormant() -> void:
 	_attack_cycle = 0
 	if _bar_tween and _bar_tween.is_valid():
 		_bar_tween.kill()
+	if _trail_tween and _trail_tween.is_valid():
+		_trail_tween.kill()
+	if _title_tween and _title_tween.is_valid():
+		_title_tween.kill()
 	hp_bar.value = hp
+	trail_bar.value = hp
+	title_label.text = "★ THE HOLIDAY GRINCH ★"
+	title_label.scale = Vector2.ONE
 	var sb := hp_bar.get_theme_stylebox("fill") as StyleBoxFlat
 	if sb != null:
 		sb.bg_color = Color(0.32, 0.82, 0.28, 1.0)
@@ -173,6 +186,7 @@ func _physics_process(delta: float) -> void:
 				_play_sfx("land", 0.04, 1.0)
 			if _state_timer <= 0.0:
 				hp_bar.value = hp
+				trail_bar.value = hp
 				_attack_cd = 0.7
 				_enter_state(State.PROWL)
 
@@ -363,10 +377,13 @@ func _enter_state(new_state: State) -> void:
 			_face_player()
 			boss_bar_layer.visible = true
 			hp_bar.value = 0.0
+			trail_bar.value = 0.0
 			if _bar_tween and _bar_tween.is_valid():
 				_bar_tween.kill()
 			_bar_tween = create_tween()
+			_bar_tween.set_parallel(true)
 			_bar_tween.tween_property(hp_bar, "value", float(hp), 0.85).set_ease(Tween.EASE_OUT)
+			_bar_tween.tween_property(trail_bar, "value", float(hp), 0.85).set_ease(Tween.EASE_OUT)
 			_play_anim("hop_stomp")
 			_play_sfx("grinch_laugh", 0.02, 0.5)
 			_spawn_popup("MY PRESENTS!", Color(0.56, 1.0, 0.42, 1.0))
@@ -652,21 +669,45 @@ func _check_phase_transition() -> void:
 	if _phase < 2 and hp <= 12:
 		_phase = 2
 		_flash_hit(Color(1.2, 1.35, 0.65, 1.0))
+		_shake_camera(3.0, 0.20)
+		GameState.trigger_hitstop(0.055)
 		_play_sfx("grinch_laugh", 0.0, 0.0)
 		_spawn_popup("NAUGHTY MODE!", Color(1.0, 0.82, 0.28, 1.0))
+		_punch_title_label("★ THE HOLIDAY GRINCH · PHASE 2 ★")
 		if sb != null:
 			sb.bg_color = Color(0.95, 0.62, 0.18, 1.0)
 	if _phase < 3 and hp <= 6:
 		_phase = 3
 		_flash_hit(Color(1.45, 0.62, 0.62, 1.0))
+		_shake_camera(3.0, 0.20)
+		GameState.trigger_hitstop(0.055)
 		_play_sfx("grinch_laugh", -0.05, 0.5)
 		_spawn_popup("MAXIMUM GRINCH!", Color(1.0, 0.34, 0.42, 1.0))
+		_punch_title_label("★ THE HOLIDAY GRINCH · FINAL PHASE ★")
 		if sb != null:
 			sb.bg_color = Color(0.94, 0.20, 0.30, 1.0)
 
 
+func _punch_title_label(new_text: String) -> void:
+	title_label.text = new_text
+	title_label.pivot_offset = title_label.size * 0.5 if title_label.size != Vector2.ZERO else Vector2(105.0, 6.0)
+	title_label.scale = Vector2(1.24, 1.24)
+	if _title_tween and _title_tween.is_valid():
+		_title_tween.kill()
+	_title_tween = create_tween()
+	_title_tween.tween_property(title_label, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func _update_hp_bar() -> void:
 	hp_bar.value = hp
+	if _trail_tween and _trail_tween.is_valid():
+		_trail_tween.kill()
+	if trail_bar.value > float(hp):
+		_trail_tween = create_tween()
+		_trail_tween.tween_interval(0.14)
+		_trail_tween.tween_property(trail_bar, "value", float(hp), 0.40).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		trail_bar.value = hp
 
 
 func apply_bubble_bounce(from_x: float) -> void:

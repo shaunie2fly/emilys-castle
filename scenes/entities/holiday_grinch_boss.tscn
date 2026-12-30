@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/holiday_grinch_boss.gd" id="1_script"]
 
@@ -26,6 +26,15 @@ corner_radius_top_left = 1
 corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trail"]
+bg_color = Color(1, 0.94, 0.65, 0.95)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hp_bg"]
 
 [node name="HolidayGrinchBoss" type="CharacterBody2D"]
 collision_layer = 4
@@ -98,7 +107,7 @@ theme_override_font_sizes/font_size = 8
 text = "★ THE HOLIDAY GRINCH ★"
 horizontal_alignment = 1
 
-[node name="HPBar" type="ProgressBar" parent="BossBarLayer/BarRoot"]
+[node name="TrailBar" type="ProgressBar" parent="BossBarLayer/BarRoot"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,6 +115,19 @@ anchor_bottom = 1.0
 offset_top = 4.0
 offset_bottom = -3.0
 theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_trail")
+max_value = 18.0
+value = 18.0
+show_percentage = false
+
+[node name="HPBar" type="ProgressBar" parent="BossBarLayer/BarRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = -3.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_hp_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
 max_value = 18.0
 value = 18.0
