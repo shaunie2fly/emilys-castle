@@ -120,6 +120,6 @@ theme_override_font_sizes/font_size = 9
 theme_override_colors/font_color = Color(0.976, 0.78, 0.31, 1)
 theme_override_colors/font_outline_color = Color(0.231, 0.137, 0.212, 0.96)
 theme_override_constants/outline_size = 3
-text = "Welcome to Emily's Castle! Stage 2 & Starlight Hall coming next — Press R to return to Whispering Woods"
+text = "Emily's Castle — Approach the Castle Star Tree and press [E]!"
 horizontal_alignment = 1
 autowrap_mode = 3
