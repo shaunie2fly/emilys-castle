@@ -38,6 +38,7 @@ enum State {
 
 const SPEED := 120.0
 const CRAWL_SPEED := 60.0
+const BUBBLE_SHIELD_FX_SCENE := preload("res://scenes/vfx/bubble_shield_fx.tscn")
 const BELLY_CRAWL_SPEED := 42.0
 const GROUND_ACCEL := 980.0
 const GROUND_FRICTION := 1150.0
@@ -249,10 +250,9 @@ var _double_jump_anim_timer: float = 0.0
 var _bubble_hit_cd: float = 0.0
 var _rush_ghost_timer: float = 0.0
 var _powerup_fx_time: float = 0.0
-var _bubble_popping: bool = false
 var _rush_halo: AnimatedSprite2D = null
 var _magnet_aura: AnimatedSprite2D = null
-var _bubble_overlay: AnimatedSprite2D = null
+var _bubble_fx: Node2D = null
 
 var sticky_timer: float = 0.0
 var _sticky_wiggle_cd: float = 0.0
@@ -1744,9 +1744,9 @@ func take_damage(amount: int = 1, from_x: float = 0.0, attacker: Node = null) ->
 		_play_sfx("bubble_bounce", 0.06)
 		GameState.rumble(0.25, 0.25, 0.08)
 		_spawn_vfx("broom_sparkles", global_position, false, 0.15)
-		if _bubble_overlay != null:
-			_bubble_overlay.modulate = Color(1.6, 1.6, 1.8, 1.0)
-		GameState.consume_bubble_hit()
+		var next_hits := GameState.consume_bubble_hit()
+		if next_hits > 0 and _bubble_fx != null:
+			_bubble_fx.trigger_hit_absorb(next_hits)
 		return
 	var outcome := GameState.damage_player(amount)
 	clear_sleepy(true)
@@ -2484,16 +2484,6 @@ func _spawn_popup(text: String, color: Color) -> void:
 func _setup_powerup_overlays() -> void:
 	var frames := SpriteHelper.build_sprite_frames([
 		{
-			"name": "bubble_loop",
-			"texture_path": POWERUPS_SHEET_PATH,
-			"cols": 4, "rows": 4, "indices": [8, 9, 10], "fps": 8.0, "loop": true,
-		},
-		{
-			"name": "bubble_pop",
-			"texture_path": POWERUPS_SHEET_PATH,
-			"cols": 4, "rows": 4, "indices": [11], "fps": 12.0, "loop": false,
-		},
-		{
 			"name": "magnet_ring",
 			"texture_path": POWERUPS_SHEET_PATH,
 			"cols": 4, "rows": 4, "indices": [12, 13], "fps": 6.0, "loop": true,
@@ -2506,14 +2496,8 @@ func _setup_powerup_overlays() -> void:
 	])
 	_rush_halo = _create_overlay_sprite("RushHalo", frames, "rush_halo", Vector2(0.085, 0.085), -1, Color(1.0, 1.0, 1.0, 0.85))
 	_magnet_aura = _create_overlay_sprite("MagnetAura", frames, "magnet_ring", Vector2(0.095, 0.095), -1, Color(1.0, 0.95, 0.72, 0.72))
-	_bubble_overlay = _create_overlay_sprite("BubbleOverlay", frames, "bubble_loop", Vector2(0.088, 0.088), 2, Color(1.0, 1.0, 1.0, 0.85))
-	_bubble_overlay.animation_finished.connect(func() -> void:
-		if _bubble_overlay.animation == "bubble_pop":
-			_bubble_popping = false
-			_bubble_overlay.visible = GameState.has_powerup(GameState.TimedPowerup.BUBBLE_SHIELD)
-			if _bubble_overlay.visible:
-				_bubble_overlay.play("bubble_loop")
-	)
+	_bubble_fx = BUBBLE_SHIELD_FX_SCENE.instantiate() as Node2D
+	add_child(_bubble_fx)
 
 
 func _create_overlay_sprite(node_name: String, frames: SpriteFrames, anim: String, overlay_scale: Vector2, overlay_z: int, tint: Color) -> AnimatedSprite2D:
@@ -2536,18 +2520,13 @@ func _on_upgrade_unlocked(upgrade_id: String) -> void:
 
 
 func _on_powerup_started_or_refreshed(type: int, _duration: float) -> void:
-	if type == GameState.TimedPowerup.BUBBLE_SHIELD and _bubble_overlay != null:
-		_bubble_popping = false
-		_bubble_overlay.visible = true
-		_bubble_overlay.play("bubble_loop")
+	if type == GameState.TimedPowerup.BUBBLE_SHIELD and _bubble_fx != null:
+		_bubble_fx.activate(GameState.get_powerup_hits_left(GameState.TimedPowerup.BUBBLE_SHIELD))
 
 
 func _on_powerup_ended(type: int) -> void:
-	if type == GameState.TimedPowerup.BUBBLE_SHIELD and _bubble_overlay != null:
-		_bubble_popping = true
-		_bubble_overlay.visible = true
-		_bubble_overlay.modulate = Color(1.0, 1.0, 1.0, 0.95)
-		_bubble_overlay.play("bubble_pop")
+	if type == GameState.TimedPowerup.BUBBLE_SHIELD and _bubble_fx != null:
+		_bubble_fx.trigger_pop()
 
 
 func _sync_powerup_overlays(delta: float) -> void:
@@ -2589,18 +2568,20 @@ func _sync_powerup_overlays(delta: float) -> void:
 		else:
 			_magnet_aura.visible = false
 
-	if _bubble_overlay != null and not _bubble_popping:
-		if has_bubble and visible:
-			_bubble_overlay.visible = true
-			if _bubble_overlay.animation != "bubble_loop":
-				_bubble_overlay.play("bubble_loop")
-			var base_a := 0.85
-			if GameState.get_powerup_time_left(GameState.TimedPowerup.BUBBLE_SHIELD) <= 3.0:
-				base_a = 0.28 + 0.62 * (0.5 + 0.5 * sin(_powerup_fx_time * 24.0))
-			var target_tint := Color(1.0, 1.0, 1.0, base_a)
-			_bubble_overlay.modulate = _bubble_overlay.modulate.lerp(target_tint, minf(1.0, delta * 12.0))
-		else:
-			_bubble_overlay.visible = false
+	if _bubble_fx != null:
+		var bubble_target_y := 4.0 if state in [
+			State.CROUCH, State.CRAWL_ENTER, State.CRAWL_IDLE, State.CRAWL_MOVE,
+			State.CRAWL_CAST, State.CRAWL_EXIT, State.BELLY_CRAWL, State.BELLY_CRAWL_RISE,
+			State.LOW_SLIDE,
+		] else -5.0
+		_bubble_fx.sync_state(
+			delta,
+			has_bubble,
+			visible,
+			GameState.get_powerup_hits_left(GameState.TimedPowerup.BUBBLE_SHIELD),
+			GameState.get_powerup_time_left(GameState.TimedPowerup.BUBBLE_SHIELD),
+			bubble_target_y
+		)
 
 
 func _read_down_pressed() -> bool:

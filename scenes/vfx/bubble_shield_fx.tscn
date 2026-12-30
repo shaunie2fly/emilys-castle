@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/bubble_shield_fx.gd" id="1_script"]
+[ext_resource type="Shader" path="res://art/vfx/bubble_shield.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bubble"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/pixel_size = 54.0
+shader_parameter/hits_left = 2.0
+shader_parameter/impact_flash = 0.0
+shader_parameter/pop_progress = 0.0
+shader_parameter/alpha_mult = 1.0
+
+[sub_resource type="Gradient" id="Gradient_trail"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.75, 0.98, 1, 0.85, 1, 0.76, 0.94, 0.65, 0.92, 0.88, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_pop"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.98, 0.92, 1, 0.62, 0.96, 1, 0.9, 1, 0.68, 0.92, 0)
+
+[node name="BubbleShieldFX" type="Node2D"]
+visible = false
+position = Vector2(0, -5)
+script = ExtResource("1_script")
+
+[node name="BackSparkles" type="Node2D" parent="."]
+z_index = -1
+
+[node name="BubbleRect" type="ColorRect" parent="."]
+z_index = 2
+material = SubResource("ShaderMaterial_bubble")
+offset_left = -27.0
+offset_top = -27.0
+offset_right = 27.0
+offset_bottom = 27.0
+pivot_offset = Vector2(27, 27)
+mouse_filter = 2
+
+[node name="FrontSparkles" type="Node2D" parent="."]
+z_index = 3
+
+[node name="TrailBubbles" type="CPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 8
+lifetime = 0.75
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 18.0
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -26)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 1.4
+scale_amount_max = 2.8
+color_ramp = SubResource("Gradient_trail")
+
+[node name="PopBurst" type="CPUParticles2D" parent="."]
+z_index = 4
+emitting = false
+amount = 22
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.92
+emission_shape = 1
+emission_sphere_radius = 14.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 32)
+initial_velocity_min = 38.0
+initial_velocity_max = 78.0
+scale_amount_min = 1.5
+scale_amount_max = 3.2
+color_ramp = SubResource("Gradient_pop")
