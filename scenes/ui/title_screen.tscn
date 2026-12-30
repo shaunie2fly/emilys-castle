@@ -66,6 +66,20 @@ grow_vertical = 0
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_bottom")
 
+[node name="RecordsLabel" type="Label" parent="TitleOverlay"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 4.0
+offset_bottom = 18.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.7, 0.95)
+theme_override_colors/font_outline_color = Color(0.14, 0.07, 0.2, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
 [node name="LogoGroup" type="Node2D" parent="TitleOverlay"]
 position = Vector2(240, 82)
 

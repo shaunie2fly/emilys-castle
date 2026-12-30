@@ -32,6 +32,7 @@ var _demo_emily: CharacterBody2D = null
 ]
 @onready var prompt_label: Label = $TitleOverlay/PromptLabel
 @onready var holiday_btn: Button = $TitleOverlay/HolidayBtn
+@onready var records_label: Label = $TitleOverlay/RecordsLabel
 
 
 func _ready() -> void:
@@ -44,11 +45,35 @@ func _ready() -> void:
 
 	demo_fade_rect.color = Color(0.102, 0.051, 0.157, 0.0)
 	holiday_btn.pressed.connect(_start_christmas_stage)
+	_refresh_records_strip()
 	_spawn_demo_stage()
 
 	var audio_mgr := get_node_or_null("/root/AudioManager")
 	if audio_mgr != null and audio_mgr.has_method("play_music"):
 		audio_mgr.play_music("title_theme", 0.6)
+
+
+func _refresh_records_strip() -> void:
+	var parts: Array[String] = []
+	var labels := [
+		["stage_1", "S1"],
+		["stage_2", "S2"],
+		["stage_christmas", "XMAS"],
+	]
+	for item in labels:
+		var key: String = item[0]
+		if not GameState.stage_records.has(key):
+			continue
+		var rec: Dictionary = GameState.stage_records[key]
+		var bt := maxi(0, int(rec.get("best_time", 0.0)))
+		var bs := int(rec.get("best_stars", 0))
+		var nd := " ND" if bool(rec.get("no_damage_cleared", false)) else ""
+		parts.append("%s %02d:%02d (%d★%s)" % [item[1], bt / 60, bt % 60, bs, nd])
+	if parts.is_empty():
+		records_label.visible = false
+	else:
+		records_label.text = "BEST  " + "  |  ".join(parts)
+		records_label.visible = true
 
 
 func _process(delta: float) -> void:
