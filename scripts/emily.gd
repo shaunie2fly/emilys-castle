@@ -39,6 +39,7 @@ enum State {
 const SPEED := 120.0
 const CRAWL_SPEED := 60.0
 const BUBBLE_SHIELD_FX_SCENE := preload("res://scenes/vfx/bubble_shield_fx.tscn")
+const POWERUP_AURA_FX_SCENE := preload("res://scenes/vfx/powerup_aura_fx.tscn")
 const BELLY_CRAWL_SPEED := 42.0
 const GROUND_ACCEL := 980.0
 const GROUND_FRICTION := 1150.0
@@ -94,7 +95,6 @@ const FLUTTER_MAX_FALL_SPEED := 48.0
 const MAX_FLUTTER_TIME := 0.85
 
 const ACTION_SHEET_PATH := "res://art/characters/Emily_Action_Moves_Normalized.png"
-const POWERUPS_SHEET_PATH := "res://art/items/Emily_Powerups_Spritesheet.png"
 const DOUBLE_JUMP_VELOCITY := JUMP_VELOCITY * 0.92
 const RUSH_SPEED_MULT := 1.30
 const BUBBLE_HIT_COOLDOWN := 0.35
@@ -250,8 +250,8 @@ var _double_jump_anim_timer: float = 0.0
 var _bubble_hit_cd: float = 0.0
 var _rush_ghost_timer: float = 0.0
 var _powerup_fx_time: float = 0.0
-var _rush_halo: AnimatedSprite2D = null
-var _magnet_aura: AnimatedSprite2D = null
+var _rush_fx: Node2D = null
+var _magnet_fx: Node2D = null
 var _bubble_fx: Node2D = null
 
 var sticky_timer: float = 0.0
@@ -2482,36 +2482,18 @@ func _spawn_popup(text: String, color: Color) -> void:
 
 
 func _setup_powerup_overlays() -> void:
-	var frames := SpriteHelper.build_sprite_frames([
-		{
-			"name": "magnet_ring",
-			"texture_path": POWERUPS_SHEET_PATH,
-			"cols": 4, "rows": 4, "indices": [12, 13], "fps": 6.0, "loop": true,
-		},
-		{
-			"name": "rush_halo",
-			"texture_path": POWERUPS_SHEET_PATH,
-			"cols": 4, "rows": 4, "indices": [14, 15], "fps": 10.0, "loop": true,
-		},
-	])
-	_rush_halo = _create_overlay_sprite("RushHalo", frames, "rush_halo", Vector2(0.085, 0.085), -1, Color(1.0, 1.0, 1.0, 0.85))
-	_magnet_aura = _create_overlay_sprite("MagnetAura", frames, "magnet_ring", Vector2(0.095, 0.095), -1, Color(1.0, 0.95, 0.72, 0.72))
+	_rush_fx = POWERUP_AURA_FX_SCENE.instantiate() as Node2D
+	_rush_fx.name = "RushAuraFX"
+	add_child(_rush_fx)
+	_rush_fx.configure(0)
+
+	_magnet_fx = POWERUP_AURA_FX_SCENE.instantiate() as Node2D
+	_magnet_fx.name = "MagnetAuraFX"
+	add_child(_magnet_fx)
+	_magnet_fx.configure(1)
+
 	_bubble_fx = BUBBLE_SHIELD_FX_SCENE.instantiate() as Node2D
 	add_child(_bubble_fx)
-
-
-func _create_overlay_sprite(node_name: String, frames: SpriteFrames, anim: String, overlay_scale: Vector2, overlay_z: int, tint: Color) -> AnimatedSprite2D:
-	var s := AnimatedSprite2D.new()
-	s.name = node_name
-	s.sprite_frames = frames
-	s.animation = anim
-	s.scale = overlay_scale
-	s.z_index = overlay_z
-	s.modulate = tint
-	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	s.visible = false
-	add_child(s)
-	return s
 
 
 func _on_upgrade_unlocked(upgrade_id: String) -> void:
@@ -2522,11 +2504,19 @@ func _on_upgrade_unlocked(upgrade_id: String) -> void:
 func _on_powerup_started_or_refreshed(type: int, _duration: float) -> void:
 	if type == GameState.TimedPowerup.BUBBLE_SHIELD and _bubble_fx != null:
 		_bubble_fx.activate(GameState.get_powerup_hits_left(GameState.TimedPowerup.BUBBLE_SHIELD))
+	elif type == GameState.TimedPowerup.STARLIGHT_RUSH and _rush_fx != null:
+		_rush_fx.activate()
+	elif type == GameState.TimedPowerup.STAR_MAGNET and _magnet_fx != null:
+		_magnet_fx.activate()
 
 
 func _on_powerup_ended(type: int) -> void:
 	if type == GameState.TimedPowerup.BUBBLE_SHIELD and _bubble_fx != null:
 		_bubble_fx.trigger_pop()
+	elif type == GameState.TimedPowerup.STARLIGHT_RUSH and _rush_fx != null:
+		_rush_fx.deactivate()
+	elif type == GameState.TimedPowerup.STAR_MAGNET and _magnet_fx != null:
+		_magnet_fx.deactivate()
 
 
 func _sync_powerup_overlays(delta: float) -> void:
@@ -2534,53 +2524,47 @@ func _sync_powerup_overlays(delta: float) -> void:
 	var has_rush := GameState.has_powerup(GameState.TimedPowerup.STARLIGHT_RUSH)
 	var has_magnet := GameState.has_powerup(GameState.TimedPowerup.STAR_MAGNET)
 	var has_bubble := GameState.has_powerup(GameState.TimedPowerup.BUBBLE_SHIELD)
+	var aura_target_y := 4.0 if state in [
+		State.CROUCH, State.CRAWL_ENTER, State.CRAWL_IDLE, State.CRAWL_MOVE,
+		State.CRAWL_CAST, State.CRAWL_EXIT, State.BELLY_CRAWL, State.BELLY_CRAWL_RISE,
+		State.LOW_SLIDE,
+	] else -5.0
 
 	if has_rush:
 		GameState.magic = GameState.max_magic
-		if _rush_halo != null:
-			_rush_halo.visible = visible
-			if _rush_halo.animation != "rush_halo":
-				_rush_halo.play("rush_halo")
-			var blink_a := 0.85
-			if GameState.get_powerup_time_left(GameState.TimedPowerup.STARLIGHT_RUSH) <= 3.0:
-				blink_a = 0.28 + 0.62 * (0.5 + 0.5 * sin(_powerup_fx_time * 24.0))
-			_rush_halo.modulate = Color(1.05, 1.0, 0.95, blink_a)
 		if visible and state in [State.RUN, State.STARLIGHT_DASH, State.BROOM_FLY] and absf(velocity.x) > 40.0:
 			_rush_ghost_timer -= delta
 			if _rush_ghost_timer <= 0.0:
 				_rush_ghost_timer = 0.09
 				var ghost_hue := fmod(_powerup_fx_time * 1.4, 1.0)
 				_spawn_dash_afterimage(Color.from_hsv(ghost_hue, 0.5, 1.0, 0.42))
-	elif _rush_halo != null:
-		_rush_halo.visible = false
 
-	if _magnet_aura != null:
-		if has_magnet and visible:
-			_magnet_aura.visible = true
-			if _magnet_aura.animation != "magnet_ring":
-				_magnet_aura.play("magnet_ring")
-			var pulse := 1.0 + 0.08 * sin(_powerup_fx_time * 5.5)
-			_magnet_aura.scale = Vector2(0.095, 0.095) * pulse
-			var blink_m := 0.72
-			if GameState.get_powerup_time_left(GameState.TimedPowerup.STAR_MAGNET) <= 3.0:
-				blink_m = 0.24 + 0.56 * (0.5 + 0.5 * sin(_powerup_fx_time * 24.0))
-			_magnet_aura.modulate = Color(1.0, 0.95, 0.72, blink_m)
-		else:
-			_magnet_aura.visible = false
+	if _rush_fx != null:
+		_rush_fx.sync_state(
+			delta,
+			has_rush,
+			visible,
+			GameState.get_powerup_time_left(GameState.TimedPowerup.STARLIGHT_RUSH),
+			aura_target_y
+		)
+
+	if _magnet_fx != null:
+		_magnet_fx.sync_state(
+			delta,
+			has_magnet,
+			visible,
+			GameState.get_powerup_time_left(GameState.TimedPowerup.STAR_MAGNET),
+			aura_target_y
+		)
 
 	if _bubble_fx != null:
-		var bubble_target_y := 4.0 if state in [
-			State.CROUCH, State.CRAWL_ENTER, State.CRAWL_IDLE, State.CRAWL_MOVE,
-			State.CRAWL_CAST, State.CRAWL_EXIT, State.BELLY_CRAWL, State.BELLY_CRAWL_RISE,
-			State.LOW_SLIDE,
-		] else -5.0
 		_bubble_fx.sync_state(
 			delta,
 			has_bubble,
 			visible,
 			GameState.get_powerup_hits_left(GameState.TimedPowerup.BUBBLE_SHIELD),
 			GameState.get_powerup_time_left(GameState.TimedPowerup.BUBBLE_SHIELD),
-			bubble_target_y
+			aura_target_y
 		)
 
 
