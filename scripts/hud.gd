@@ -332,18 +332,21 @@ func _on_restart_pressed() -> void:
 func _on_jump_stage_1() -> void:
 	_play_ui_sfx("ui_confirm")
 	pause_overlay.visible = false
+	get_tree().paused = false
 	SceneTransition.transition_to(STAGE_1_SCENE)
 
 
 func _on_jump_stage_2() -> void:
 	_play_ui_sfx("ui_confirm")
 	pause_overlay.visible = false
+	get_tree().paused = false
 	SceneTransition.transition_to(STAGE_2_SCENE)
 
 
 func _on_jump_castle() -> void:
 	_play_ui_sfx("ui_confirm")
 	pause_overlay.visible = false
+	get_tree().paused = false
 	SceneTransition.transition_to(CASTLE_PREVIEW_SCENE)
 
 

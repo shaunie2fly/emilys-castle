@@ -22,6 +22,7 @@ var _flash_tween: Tween
 
 func _ready() -> void:
 	add_to_group("breakable")
+	add_to_group("secret_walls")
 	var tex_path := WINTER_TEX if winter_theme else GROUND_TEX
 	var atlas := SpriteHelper.make_atlas(tex_path, Rect2(144, 72, 24, 24))
 	sprite_top.texture = atlas

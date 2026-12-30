@@ -15,9 +15,9 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 content_margin_left = 14.0
-content_margin_top = 12.0
+content_margin_top = 10.0
 content_margin_right = 14.0
-content_margin_bottom = 12.0
+content_margin_bottom = 10.0
 
 [node name="StageClearOverlay" type="CanvasLayer"]
 process_mode = 3
@@ -39,17 +39,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -158.0
-offset_top = -98.0
-offset_right = 158.0
-offset_bottom = 98.0
+offset_left = -168.0
+offset_top = -112.0
+offset_right = 168.0
+offset_bottom = 112.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
 [node name="VBox" type="VBoxContainer" parent="Backdrop/Card"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="TitleLabel" type="Label" parent="Backdrop/Card/VBox"]
 texture_filter = 1
@@ -71,7 +71,7 @@ layout_mode = 2
 
 [node name="Stats" type="VBoxContainer" parent="Backdrop/Card/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
 [node name="StarsRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
 layout_mode = 2
@@ -97,13 +97,29 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
 theme_override_font_sizes/font_size = 9
-text = "HOLIDAY CUBES"
+text = "MAGIC CUBES"
 
 [node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/CubesRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.56, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 9
 text = "3 / 3"
+
+[node name="SecretsRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/SecretsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 9
+text = "SECRETS FOUND"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/SecretsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.72, 0.8, 1)
+theme_override_font_sizes/font_size = 9
+text = "0 / 1"
 
 [node name="BossRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
 layout_mode = 2
@@ -153,6 +169,22 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.56, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 9
 text = "00:00 (0★)"
+
+[node name="RankRow" type="HBoxContainer" parent="Backdrop/Card/VBox/Stats"]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="Backdrop/Card/VBox/Stats/RankRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 9
+text = "CLEAR RANK"
+
+[node name="Value" type="Label" parent="Backdrop/Card/VBox/Stats/RankRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.28, 1)
+theme_override_font_sizes/font_size = 11
+text = "★ S RANK ★"
 
 [node name="RecordBadge" type="Label" parent="Backdrop/Card/VBox"]
 visible = false
