@@ -153,6 +153,24 @@ theme_override_font_sizes/font_size = 12
 text = "2X COMBO!"
 horizontal_alignment = 2
 
+[node name="ComboBarBg" type="ColorRect" parent="."]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_top = 55.0
+offset_right = -6.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.12, 0.06, 0.18, 0.85)
+
+[node name="ComboBarFill" type="ColorRect" parent="ComboBarBg"]
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.28, 1)
+
 [node name="TopRight" type="HBoxContainer" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0

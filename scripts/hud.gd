@@ -48,6 +48,8 @@ var _had_golden_heart: bool = false
 var _last_hp: int = 6
 var _damage_flash_tween: Tween
 var _combo_punch_tween: Tween
+var _combo_time_left: float = 0.0
+var _combo_max_time: float = 3.5
 
 var displayed_stars: int = 0
 var displayed_cubes: int = 0
@@ -85,6 +87,8 @@ var _speaker_is_tree: bool = false
 @onready var active_powerups_box: HBoxContainer = $ActivePowerups
 @onready var damage_flash: ColorRect = $DamageFlash
 @onready var combo_label: Label = $ComboLabel
+@onready var combo_bar_bg: ColorRect = $ComboBarBg
+@onready var combo_bar_fill: ColorRect = $ComboBarBg/ComboBarFill
 @onready var wand_slot: TextureRect = $TopRight/WandSlot
 @onready var wand_icon: TextureRect = $TopRight/WandSlot/WandIcon
 @onready var broom_slot: TextureRect = $TopRight/BroomSlot
@@ -206,6 +210,21 @@ func _process(delta: float) -> void:
 			bonus_glint_b.scale = Vector2.ONE * (0.3 + 0.85 * tw_b)
 			bonus_glint_b.color.a = 0.2 + 0.8 * tw_b
 			bonus_glint_b.rotation = -_slot_shimmer_time * 1.0
+		if combo_bar_bg.visible:
+			_combo_time_left = maxf(0.0, _combo_time_left - delta)
+			combo_bar_fill.size.x = 78.0 * clampf(_combo_time_left / maxf(0.01, _combo_max_time), 0.0, 1.0)
+			if _combo_time_left <= 0.8:
+				combo_bar_fill.modulate.a = 0.4 + 0.6 * (0.5 + 0.5 * sin(_slot_shimmer_time * 22.0))
+			else:
+				combo_bar_fill.modulate.a = 1.0
+		if GameState.health == 1 and not GameState.has_golden_heart:
+			var lp := 0.5 + 0.5 * sin(_slot_shimmer_time * 9.5)
+			heart_nodes[0].pivot_offset = heart_nodes[0].size * 0.5
+			heart_nodes[0].scale = Vector2.ONE * (1.0 + 0.13 * lp)
+			heart_nodes[0].self_modulate = Color(1.0 + 0.45 * lp, 1.0 - 0.16 * lp, 1.0 - 0.16 * lp, 1.0)
+		else:
+			heart_nodes[0].scale = Vector2.ONE
+			heart_nodes[0].self_modulate = Color.WHITE
 		_update_powerup_badges()
 	if get_tree().paused or not dialogue_panel.visible:
 		return
@@ -419,13 +438,21 @@ func _trigger_damage_flash(flash_col: Color) -> void:
 	_damage_flash_tween.tween_property(damage_flash, "color:a", 0.0, 0.28)
 
 
-func _on_combo_changed(count: int, _time_left: float, _max_time: float) -> void:
+func _on_combo_changed(count: int, time_left: float, max_time: float) -> void:
 	if count < 2:
 		combo_label.visible = false
+		combo_bar_bg.visible = false
+		_combo_time_left = 0.0
 		return
 	combo_label.visible = true
+	combo_bar_bg.visible = true
+	_combo_time_left = time_left
+	_combo_max_time = maxf(0.01, max_time)
 	combo_label.text = "%dX COMBO!" % count
 	combo_label.modulate = Color(1.0, 0.48, 0.92, 1.0) if count >= 5 else Color(1.0, 0.92, 0.36, 1.0)
+	combo_bar_fill.color = combo_label.modulate
+	combo_bar_fill.size.x = 78.0 * clampf(_combo_time_left / _combo_max_time, 0.0, 1.0)
+	combo_bar_fill.modulate.a = 1.0
 	combo_label.pivot_offset = combo_label.size * 0.5
 	combo_label.scale = Vector2(1.28, 1.28)
 	if _combo_punch_tween and _combo_punch_tween.is_valid():
